@@ -6,6 +6,7 @@ aside .back{display:block;padding:12px 18px;color:#fff;text-decoration:none;font
 aside .brand{padding:16px 18px 6px;font-weight:800;font-size:20px;line-height:1.2}
 aside .brand small{display:block;font-weight:400;font-size:13px;opacity:.8;font-style:italic;margin-top:4px}
 aside h2{margin:16px 18px 6px;font-size:13px;opacity:.8;font-weight:700}
+.grp{margin-top:8px}.grp summary{list-style:none;cursor:pointer;padding:14px 18px;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15)}.grp summary::-webkit-details-marker{display:none}.grp summary::after{content:"▾";font-size:16px;opacity:.8;transition:transform .15s}.grp:not([open]) summary::after{transform:rotate(-90deg)}aside a.sub{padding:10px 18px 10px 34px;font-size:16px}
 aside a[target]{display:block;padding:11px 18px;color:#fff;text-decoration:none;font-weight:700;border-left:5px solid transparent}
 aside a:hover,aside a:focus-visible{background:rgba(255,255,255,.14);outline:none}
 aside a.on{background:rgba(255,255,255,.18);border-left-color:#ffd54a}
@@ -25,7 +26,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <aside>
  <a class="back" href="../">← Sınıf seç</a>
  <div class="brand">Kadınlar Sınıfı<small>F.Z. Gürçay</small></div>
- <h2>Sureler</h2><a href="../tekasur/" target="v" class="on">Tekâsür Suresi</a>
+ <details class="grp" open><summary>Sureler</summary><a href="../tekasur/" target="v" class="on sub">Tekâsür Suresi</a></details>
 </aside>
 <label class="shade" for="t"></label>
 <main>

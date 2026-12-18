@@ -364,9 +364,10 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 #tpanel{position:absolute;inset:0;display:none;place-items:center;z-index:8;background:rgba(35,48,94,.35)}
 @media(max-width:900px){#tcards{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:600px){#tcards{grid-template-columns:repeat(6,1fr);gap:5px;padding:6px}#ttask{font-size:16px}#tmsg{font-size:15px}}
-</style></head><body>
+</style><style>.homebtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;border-radius:14px;background:#3b4a85;color:#fff;font-size:24px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #111a3d;flex:none}</style></head><body>
 
 <header class="topbar">
+ <a class="homebtn" href="../cocuklar/" title="Kartlara dön" aria-label="Kartlara dön">←</a>
  <button id="mute" class="ibtn" onclick="toggleMute()" title="Bütün sesleri kapat" aria-label="Bütün sesleri kapat">🔊</button>
  <button class="ibtn" onclick="setMenu(!document.body.classList.contains('menu-open'))" title="Dersler menüsü" aria-label="Dersler menüsü">☰</button>
  <h1>📚 Harf Dersleri</h1>
