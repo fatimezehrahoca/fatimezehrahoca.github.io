@@ -254,7 +254,7 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 #kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;width:min(96vw,680px,calc((100vh - 190px - var(--hud,60px)) * 1.05));width:min(96vw,680px,calc((100dvh - 190px - var(--hud,60px)) * 1.05))}
 .hole{position:relative;aspect-ratio:1/.92;overflow:hidden;container-type:inline-size}
 .hole::before{content:"";position:absolute;left:9%;right:9%;bottom:11%;height:25%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#080402 0 40%,#24160b 68%,#4d3220 100%);box-shadow:inset 0 5cqw 6cqw rgba(0,0,0,.6)}
-.mole{position:absolute;left:0;right:0;bottom:17%;display:flex;flex-direction:column;align-items:center;transform:translateY(130%);transition:transform .38s cubic-bezier(.3,.75,.4,1);cursor:pointer;z-index:1}
+.mole{position:absolute;left:0;right:0;bottom:17%;display:flex;flex-direction:column;align-items:center;transform:translateY(130%);transition:transform .24s cubic-bezier(.3,.75,.4,1);cursor:pointer;z-index:1}
 .hole.up .mole{transform:translateY(0)}
 .sign{position:relative;z-index:1;background:radial-gradient(circle at 6% 20%,#6d4420 0 2cqw,transparent 2.4cqw),radial-gradient(circle at 94% 20%,#6d4420 0 2cqw,transparent 2.4cqw),repeating-linear-gradient(0deg,rgba(120,70,25,.13) 0 1px,transparent 1px 7px),linear-gradient(#f5d9a4,#e3b878);border:3px solid #8a5a2b;border-radius:10px;width:82cqw;height:36cqw;display:grid;place-items:center;box-shadow:0 3px 0 #6d4420;transition:transform .15s}
 .sign span{font-family:Amiri,"Traditional Arabic","Segoe UI",Tahoma,serif;font-size:25cqw;line-height:1;color:#2a1c10;direction:rtl}
@@ -364,6 +364,40 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 #tpanel{position:absolute;inset:0;display:none;place-items:center;z-index:8;background:rgba(35,48,94,.35)}
 @media(max-width:900px){#tcards{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:600px){#tcards{grid-template-columns:repeat(6,1fr);gap:5px;padding:6px}#ttask{font-size:16px}#tmsg{font-size:15px}}
+/* ---- Harfi kutunun tam ortasına getir ---- */
+.ik{display:inline-block;transform:translate(var(--x,0),var(--y,0))}
+.yzp,.tcard{display:grid;place-items:center}
+.yzp .ar,.yzt .ar{display:block}
+.tri3 i{transform:translateY(var(--y,0))}
+#brule{pointer-events:none}
+#tbox .big{display:grid;place-items:center;height:118px;line-height:1;background:#fff3d6;border-radius:14px;margin:4px 0 8px}
+@media(max-width:700px){
+ #tbox{justify-content:flex-start;gap:16px;padding:6px 14px 6px 6px}
+ #tbox .big{flex:none;width:92px;height:84px;font-size:56px;margin:0}
+ #tbox p{flex:1;font-size:16px}
+}
+/* ---- Telefon: üst çubuk ve soru penceresi ---- */
+@media(max-width:520px){
+ .topbar{gap:8px;padding:12px 10px 10px}
+ .topbar .ibtn,.topbar .homebtn{width:40px;height:38px}
+ .by{position:absolute;right:10px;top:2px;font-size:9.5px}
+ #playBtns{order:5;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
+ #playBtns .play{font-size:12.5px;padding:8px 2px;border-radius:12px;white-space:nowrap;animation:none}
+ #playBtns .play:only-child{grid-column:1/-1;font-size:16px}
+ dialog{padding:10px 12px;border-width:5px}
+ #dots{margin:6px 0}
+ .q{font-size:17px;margin:4px 0 6px}
+ #gshow{margin-bottom:8px;padding:0 10px 4px}
+ .gform{font-size:58px}.gpos{font-size:16px}
+ .arr,.nav .again{padding:8px 12px;font-size:15px}
+ .opts{gap:10px;margin-top:10px}
+ .opt{padding:2px}.opt .gar{font-size:44px;line-height:1.4}
+ #fb{min-height:48px;margin-top:8px;font-size:17px;line-height:1.3}
+ #fb .bigar{font-size:36px;line-height:1}
+ #oops{top:-40px;right:0}#oops .e{font-size:42px}#oops .bub{font-size:16px;padding:2px 10px}
+}
+@media(max-width:520px) and (max-height:540px){dialog{overflow:auto;max-height:calc(100dvh - 12px)}#oops{top:2px}}
+@media(min-width:521px) and (max-height:800px){dialog{padding:10px 18px 12px}#dots{margin:6px 0}.q{margin:4px 0 6px}#gshow{margin-bottom:8px}.gform{font-size:60px}.opts{margin-top:10px;gap:10px}.opt{padding:2px}.opt .gar{font-size:46px}#fb{min-height:48px;margin-top:8px;font-size:17px;line-height:1.3}#fb .bigar{font-size:36px;line-height:1}#oops{top:-40px}#oops .e{font-size:42px}}
 </style><style>.homebtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;border-radius:14px;background:#3b4a85;color:#fff;font-size:24px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #111a3d;flex:none}</style></head><body>
 
 <header class="topbar">
@@ -462,6 +496,16 @@ const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
+/* Harfin görünen çizimini ölçer; kutuda tam ortalamak için gereken kaydırmayı (em) verir */
+const IKF='100px Amiri,"Traditional Arabic","Segoe UI",Tahoma,serif',ikc=document.createElement("canvas").getContext("2d");
+let ikm={};
+function inkOf(s){if(ikm[s])return ikm[s];ikc.font=IKF;ikc.textAlign="center";ikc.direction="rtl";const m=ikc.measureText(s);
+ return ikm[s]=[(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/200,((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)-(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent))/200].map(v=>(v||0).toFixed(3))}
+function ik(s){const[x,y]=inkOf(s);return `<bdi class="ik" data-g="${s}" style="--x:${x}em;--y:${y}em">${s}</bdi>`}
+function ikFix(){ikm={};document.querySelectorAll("[data-g]").forEach(e=>{const[x,y]=inkOf(e.dataset.g);e.style.setProperty("--x",x+"em");e.style.setProperty("--y",y+"em")})}
+/* Yazı tipi internetten geç gelirse yeniden ölç */
+if(document.fonts){document.fonts.load("40px Amiri","بـ").then(ikFix).catch(()=>{});document.fonts.ready.then(ikFix);document.fonts.addEventListener("loadingdone",()=>{ikFix();setTimeout(ikFix,300)})}
+addEventListener("load",()=>[0,400,1200,3000,8000].forEach(ms=>setTimeout(ikFix,ms)));
 
 /* ================= SES ================= */
 let muted=store.get("hd-muted")==="1";
@@ -498,16 +542,16 @@ const LESSONS=[
    el.innerHTML=`<div class="lhead"><h2>⭐ Elif Ba Harfleri</h2>
     <label class="tog"><input type="checkbox" id="eb-nm" checked> Harf adlarını göster</label>
     <button class="pl" onclick="playAll('eb-grid')">▶ Hepsini oku</button></div>
-    <div class="egrid" id="eb-grid">${L.map(([c,n,k,col,s])=>`<button class="ecard" data-k="${k}" style="border-color:${col}"><span class="ar" style="color:${col}">${c}</span><span class="nm">${n}</span>${s?`<small class="sub">${s}</small>`:""}</button>`).join("")}</div>`;
+    <div class="egrid" id="eb-grid">${L.map(([c,n,k,col,s])=>`<button class="ecard" data-k="${k}" style="border-color:${col}"><span class="ar" style="color:${col}">${ik(c)}</span><span class="nm">${n}</span>${s?`<small class="sub">${s}</small>`:""}</button>`).join("")}</div>`;
    el.querySelector("#eb-nm").onchange=e=>el.querySelector("#eb-grid").classList.toggle("hide",!e.target.checked)},
   games:[{label:"🎮 Oyun: Hangi harf?",question:"Sesi dinle! <b>Hangi harf?</b>",
    make:()=>shuf(L).map(x=>({key:x[2],
-    opts:shuf([x,...shuf(L.filter(y=>y!==x)).slice(0,3)]).map(y=>({html:`<span class="gar">${y[0]}</span>`,style:`--c:${y[3]}`,ok:y===x})),
+    opts:shuf([x,...shuf(L.filter(y=>y!==x)).slice(0,3)]).map(y=>({html:`<span class="gar">${ik(y[0])}</span>`,style:`--c:${y[3]}`,ok:y===x})),
     reveal:`Bu harf: ${x[1]}`}))}]},
 
  {id:"kalinince",icon:"🐘",title:"Kalın ve İnce Harfler",
   render(el){
-   const cards=g=>KI[g].map(([c,n,k,s])=>`<button class="kcard" data-k="${k}"><span class="ar">${c}</span><b>${n}</b><i>${s||""}</i></button>`).join("");
+   const cards=g=>KI[g].map(([c,n,k,s])=>`<button class="kcard" data-k="${k}"><span class="ar">${ik(c)}</span><b>${n}</b><i>${s||""}</i></button>`).join("");
    el.innerHTML=`<div class="ki">
     <div class="left">
      <section class="zone zk"><div class="top"><h3>🐘 Kalın Harfler</h3><span class="chip">7</span><button class="pl" onclick="playAll('ki-k')">▶ Hepsi</button></div>
@@ -530,13 +574,13 @@ const LESSONS=[
    el.innerHTML=`<div class="lhead"><h2>✍️ Harflerin Yazılışları</h2>
     <div class="seg"><button class="act" data-v="kart">🔍 Tek tek</button><button data-v="tablo">📋 Tablo</button></div></div>
     <div class="yz-kart">
-     <div class="yz-pick">${YZ.map((y,i)=>`<button class="yzp" data-i="${i}" data-k="${y.key}" style="--c:${y.col}" title="${y.name}"><span class="ar">${y.c}</span></button>`).join("")}</div>
+     <div class="yz-pick">${YZ.map((y,i)=>`<button class="yzp" data-i="${i}" data-k="${y.key}" style="--c:${y.col}" title="${y.name}"><span class="ar">${ik(y.c)}</span></button>`).join("")}</div>
      <div class="yz-big" id="yz-big"></div>
     </div>
-    <div class="yz-tablo" hidden>${[YZ.slice(0,14),YZ.slice(14)].map(part=>`<table class="yzt"><thead><tr><th class="h0">Harf</th>${POS.map(([n,c])=>`<th style="background:${c}">${n}</th>`).join("")}</tr></thead><tbody>${part.map(y=>`<tr data-k="${y.key}"><td class="h0"><span class="ar">${y.c}</span></td>${y.f.map(f=>`<td><span class="ar">${f}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}</div>`;
+    <div class="yz-tablo" hidden>${[YZ.slice(0,14),YZ.slice(14)].map(part=>`<table class="yzt"><thead><tr><th class="h0">Harf</th>${POS.map(([n,c])=>`<th style="background:${c}">${n}</th>`).join("")}</tr></thead><tbody>${part.map(y=>`<tr data-k="${y.key}"><td class="h0"><span class="ar">${ik(y.c)}</span></td>${y.f.map(f=>`<td><span class="ar">${ik(f)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}</div>`;
    const big=el.querySelector("#yz-big");
    const draw=()=>{const y=YZ[sel];
-    big.innerHTML=`<div class="yz-row" data-k="${y.key}"><div class="yzb h0"><div class="lb">Harf</div><span class="ar">${y.c}</span></div>${y.f.map((f,j)=>`<div class="yzb" style="--c:${POS[j][1]}"><div class="lb">${POS[j][0]}</div><span class="ar">${f}</span></div>`).join("")}</div>
+    big.innerHTML=`<div class="yz-row" data-k="${y.key}"><div class="yzb h0"><div class="lb">Harf</div><span class="ar">${ik(y.c)}</span></div>${y.f.map((f,j)=>`<div class="yzb" style="--c:${POS[j][1]}"><div class="lb">${POS[j][0]}</div><span class="ar">${ik(f)}</span></div>`).join("")}</div>
      <div class="yz-nav"><button class="arr" data-d="-1">◀ Geri</button><span class="yz-name">${y.name}</span><button class="arr" data-d="1">İleri ▶</button></div>`;
     el.querySelectorAll(".yzp").forEach((b,i)=>b.classList.toggle("sel",i===sel))};
    el.addEventListener("click",e=>{
@@ -547,8 +591,8 @@ const LESSONS=[
   games:[
    {label:"🔎 Yarışma 1: Hangi harf?",question:"Bu yazılış <b>hangi harfin</b>?",
     make:()=>shuf(YZ).map(x=>{const j=Math.random()*3|0;return{
-     show:`<div class="gform">${x.f[j]}</div><div class="gpos" style="color:${POS[j][1]}">${POS[j][0].toLowerCase()} yazılışı</div>`,
-     opts:shuf([x,...shuf(YZ.filter(y=>y!==x)).slice(0,3)]).map(y=>({html:`<span class="gar">${y.c}</span>`,style:`--c:${y.col}`,ok:y===x})),
+     show:`<div class="gform">${ik(x.f[j])}</div><div class="gpos" style="color:${POS[j][1]}">${POS[j][0].toLowerCase()} yazılışı</div>`,
+     opts:shuf([x,...shuf(YZ.filter(y=>y!==x)).slice(0,3)]).map(y=>({html:`<span class="gar">${ik(y.c)}</span>`,style:`--c:${y.col}`,ok:y===x})),
      reveal:`Bu, <b>${x.name}</b> harfinin ${POS[j][0].toLowerCase()} yazılışı.`,after:x.key}})},
    {label:"🎈 Yarışma 2: Balon Avı",custom:()=>startBalloon()},{label:"🔨 Yarışma 3: Köstebek Avı",custom:()=>startKos()},{label:"🚂 Yarışma 4: Harf Treni",custom:()=>startTren()}
   ]}
@@ -601,7 +645,7 @@ function end(){q=null;stop();gbody.style.display="none";oopsEl.classList.remove(
 function burst(){const fx=$("#fx");for(let i=0;i<16;i++){const s=document.createElement("span");s.textContent=["⭐","🎉","✨","🌟"][i%4];s.style.setProperty("--x",(Math.random()*300-150)+"px");s.style.setProperty("--y",(-Math.random()*200-30)+"px");fx.appendChild(s);setTimeout(()=>s.remove(),950)}}
 function oops(){oopsEl.classList.remove("show");void oopsEl.offsetWidth;oopsEl.classList.add("show")}
 const cv=$("#fw"),cx=cv.getContext("2d");let parts=[],raf=0;
-function fireworks(){cv.width=innerWidth;cv.height=innerHeight;const cols=["#ff5a36","#ffd94a","#2fb344","#1e6fd9","#c084fc","#ff4fa3","#ffffff"];
+function fireworks(){const host=dlg.open?dlg:document.body;if(cv.parentNode!==host)host.appendChild(cv);cv.width=innerWidth;cv.height=innerHeight;const cols=["#ff5a36","#ffd94a","#2fb344","#1e6fd9","#c084fc","#ff4fa3","#ffffff"];
  for(let r=0;r<5;r++)setTimeout(()=>{const x=cv.width*(.12+Math.random()*.76),y=cv.height*(.12+Math.random()*.38),c=cols[Math.random()*cols.length|0],c2=cols[Math.random()*cols.length|0];
   for(let i=0;i<70;i++){const a=Math.PI*2*i/70,s=1.5+Math.random()*4.5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?c:c2})}if(!raf)loop()},r*260)}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0);
@@ -638,12 +682,20 @@ function spawnForm(good){const r=S.rule;let y,p;
 function spawnLetter(good){const t=S.target;if(good)return{y:t};const sim=simOf(t.c);let y;do{y=Math.random()<.5&&sim.length?pick(sim):pick(YZ)}while(y===t);return{y}}
 function isOk(b){return S.mode===1?b.L===S.target:S.rule.ok.has(b.form)}
 function spawn(good){const W=bArea.clientWidth,H=bArea.clientHeight;let o,inner;
- if(S.mode===1){o=spawnLetter(good);inner=`<span class="tri3">${o.y.f.map(f=>`<i>${f}</i>`).join("")}</span>`}
- else{o=spawnForm(good);if(!o)return;inner=`<span>${o.form}</span>`}
- const gold=good&&Math.random()<.13,w=Math.round((W<600?120:147)*(gold?.85:1));
+ /* Her balon kendi şeridinde uçar: üst üste binmez, öndekine yetişmez */
+ const base=W<600?Math.min(120,Math.floor(W/3)-10):147,n=Math.max(1,Math.floor(W/(base+(W<600?8:26)))),lw=W/n,top=H+10,free=[];
+ for(let k=0;k<n;k++){let vmax=1e9,ok=true;for(const p of S.balls){if(p.dead||p.lane!==k)continue;const h=p.w*1.22+26;
+   if(p.y+h>top){ok=false;break}
+   vmax=Math.min(vmax,(top+p.w*1.9-h)*p.v/(p.y+p.w*1.9))}
+  if(ok)free.push([k,vmax])}
+ if(!free.length)return false;
+ const gold=good&&Math.random()<.13,[lane,vmax]=gold?free.sort((a,b)=>b[1]-a[1])[0]:pick(free);
+ if(S.mode===1){o=spawnLetter(good);const g=o.y.f.join(" ");inner=`<span class="tri3">${o.y.f.map(f=>`<i data-g="${g}" style="--y:${inkOf(g)[1]}em">${f}</i>`).join("")}</span>`}
+ else{o=spawnForm(good);if(!o)return false;inner=`<span>${ik(o.form)}</span>`}
+ const w=Math.round(base*(gold?.85:1));
  const el=document.createElement("div");el.className="balloon"+(S.mode===1?" tri":"")+(gold?" gold":"");el.style.setProperty("--w",w+"px");const bc=gold?"#f5b800":pick(BCOL);el.style.setProperty("--bc",bc);
  el.innerHTML=`<div class="bb"></div><div class="gl">${inner}</div>`;
- const b={L:o.y,form:o.form,good,gold,bc,el,w,x:10+Math.random()*Math.max(10,W-w-20),y:H+10,v:H*(.13+.03*S.level)*1.2*(gold?1.5:1)*(.85+Math.random()*.3),ph:Math.random()*6,amp:6+Math.random()*16,t:0,dead:false};
+ const b={L:o.y,form:o.form,good,gold,bc,el,w,lane,x:lane*lw+(lw-w)/2,y:top,v:Math.min(vmax,H*(.13+.03*S.level)*1.2*(gold?1.5:1)*(.85+Math.random()*.3)),ph:Math.random()*6,amp:Math.max(0,Math.min(20,(lw-w)/2-2)),t:0,dead:false};
  el.style.transform=`translate(${b.x}px,${b.y}px)`;
  el.addEventListener("pointerdown",e=>{e.preventDefault();hit(b)});bArea.appendChild(el);S.balls.push(b);if(good)S.lastGood=S.now}
 function fx(x,y,col,txt,good){for(let i=0;i<12;i++){const s=document.createElement("span");s.className="pfx";s.style.left=x+"px";s.style.top=y+"px";s.style.background=good?col:"#e5484d";
@@ -692,8 +744,8 @@ function bLoop(ts){bRaf=requestAnimationFrame(bLoop);if(!S)return;const dt=Math.
   if(S.mode===2){S.time-=dt;if(S.time<=0){S.time=0;drawHud();return endB()}}
   else{S.rTime-=dt;if(S.rTime<=0){S.rTime=0;return endRound()}}
   S.spawnT-=dt;if(S.spawnT<=0){
-   const gp=S.mode===1?.45:(S.rule.t==="pos"?.42:.33),good=S.now-S.lastGood>(S.mode===1?1.4:2.2)||Math.random()<gp;spawn(good);
-   S.spawnT=(S.mode===1?.75:Math.max(.42,1.15-.11*S.level))*(.75+Math.random()*.5)}}
+   const gp=S.mode===1?.45:(S.rule.t==="pos"?.42:.33),good=S.now-S.lastGood>(S.mode===1?1.4:2.2)||Math.random()<gp;const done=spawn(good)!==false;
+   S.spawnT=!done?.1:(S.mode===1?.75:Math.max(.42,1.15-.11*S.level))*(.75+Math.random()*.5)}}
  for(const b of S.balls){if(b.dead)continue;b.t+=dt;b.y-=b.v*dt;b.el.style.transform=`translate(${b.x+Math.sin(b.t*1.6+b.ph)*b.amp}px,${b.y}px)`;
   if(b.y<-b.w*1.9){b.dead=true;b.el.remove();if(S.mode===2&&b.good)S.combo=0}}
  S.balls=S.balls.filter(b=>!b.dead);drawHud()}
@@ -706,7 +758,7 @@ function startBalloon(){stop();if(S)clearBalls();S=null;bArea.innerHTML="";balEl
   <div class="lvls"><button class="lvl" onclick="bStart(1)"><b>1. Seviye</b><small>Harfi tanı</small></button>
   <button class="lvl l2" ${u?"":"disabled"} onclick="bStart(2)"><b>${u?"":"🔒 "}2. Seviye</b><small>Başta · Ortada · Sonda</small></button></div>
   <div class="prog">✅ ${L.length} / ${YZ.length} harf öğrenildi</div>
-  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${y.c}</span>`).join("")}</div>
+  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${ik(y.c)}</span>`).join("")}</div>
   ${u?"":`<div class="lockinfo">2. seviye, 28 harfin hepsi öğrenilince açılır.</div>`}
   <button class="breset" onclick="bReset()">🔒 Sıfırla ve kilitle</button>`);
  if(!bRaf)bRaf=requestAnimationFrame(bLoop)}
@@ -755,18 +807,21 @@ function kFly(form,from,q,st){const slot=$("#ks"+q);if(!slot)return;const to=slo
  setTimeout(()=>{f.remove();if(!K||K.target!==tg)return;slot.dataset.s=st;slot.classList.add("pulse");setTimeout(()=>slot.classList.remove("pulse"),460);if(st>=2)kSpark(slot)},560)}
 function kRound(msg){const L=kGetL(),pool=YZ.filter(y=>!L.includes(y.key)),src=pool.length?pool:YZ;let y;do{y=pick(src)}while(src.length>1&&y===K.target);
  K.target=y;K.prog=[0,0,0];K.rMiss=0;K.rTime=KT;K.ln=L.length;K.done=false;kHoles.forEach(kDown);
- $("#kcard").innerHTML=`<div class="kh"><div class="lb">Harf</div><span class="ar">${y.c}</span><small>${y.name}</small></div>`+
-  POS.map(([n,c],q)=>`<div class="ks" id="ks${q}" data-s="0" style="--c:${c}"><div class="lb">${n}</div><span class="ar">${y.f[q]}<i class="fill">${y.f[q]}</i></span></div>`).join("");
+ $("#kcard").innerHTML=`<div class="kh"><div class="lb">Harf</div><span class="ar">${ik(y.c)}</span><small>${y.name}</small></div>`+
+  POS.map(([n,c],q)=>`<div class="ks" id="ks${q}" data-s="0" style="--c:${c}"><div class="lb">${n}</div><span class="ar">${ik(y.f[q])}<i class="fill">${ik(y.f[q])}</i></span></div>`).join("");
  const nw=$("#knew");nw.innerHTML=`<div>${msg?msg+"<br>":""}🎯 <span class="ar">${y.c}</span> ${y.name} harfinin köstebeklerine vur!</div><div id="kgo"><button class="bgo" onclick="kReady()">▶ Hazırım!</button></div>`;nw.style.display="block";
  K.banner=Infinity;K.counting=false;K.cdN=0;K.spawnT=.2;K.lastGood=K.now}
 function kReady(){if(!K||K.banner!==Infinity||K.paused||K.over)return;getAC();K.banner=3;K.counting=true;K.cdN=0}
 function kSpawn(){const free=kHoles.filter(h=>!h.up);if(!free.length)return;const h=pick(free),t=K.target,need=[0,1,2].filter(q=>K.prog[q]<2);
- const good=K.now-K.lastGood>1.8||Math.random()<.45;let y,q;
+ const good=K.now-K.lastGood>1.8||Math.random()<.28;let y,q;
  if(good){y=t;q=need.length&&Math.random()<.8?pick(need):Math.random()*3|0;K.lastGood=K.now}
- else{const sim=simOf(t.c);do{y=Math.random()<.55&&sim.length?pick(sim):pick(YZ)}while(y===t);q=Math.random()*3|0}
+ else{const sim=simOf(t.c),on=kHoles.filter(x=>x.up).map(x=>x.y);
+  if(Math.random()<.15&&sim.length)y=pick(sim);
+  if(!y||on.includes(y)){if(!K.bag||!K.bag.length)K.bag=shuf(YZ);let i=K.bag.findIndex(b=>b!==t&&!on.includes(b));if(i<0){K.bag=shuf(YZ);i=K.bag.findIndex(b=>b!==t&&!on.includes(b))}y=K.bag.splice(i,1)[0]}
+  q=Math.random()*3|0}
  const gold=good&&Math.random()<.1;
- Object.assign(h,{y,q,form:y.f[q],good,gold,up:true,hit:false,t:Math.max(1.6,2.7-K.ln*.03)*(gold?.65:1)*(.85+Math.random()*.3)});
- h.sp.textContent=h.form;h.el.classList.toggle("gold",gold);h.el.classList.remove("bonk","laugh");h.el.classList.add("up")}
+ Object.assign(h,{y,q,form:y.f[q],good,gold,up:true,hit:false,t:Math.max(1.2,1.9-K.ln*.025)*(gold?.65:1)*(.85+Math.random()*.3)});
+ h.sp.innerHTML=ik(h.form);h.el.classList.toggle("gold",gold);h.el.classList.remove("bonk","laugh");h.el.classList.add("up")}
 function kHit(h){if(!K||!h.up||h.hit||K.paused||K.over||K.banner>0||K.done)return;h.hit=true;
  const r=h.el.querySelector(".sign").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  if(h.y===K.target){K.combo++;K.best=Math.max(K.best,K.combo);const m=Math.min(4,1+Math.floor(K.combo/3)),pts=10*m*(h.gold?3:1);K.score+=pts;K.hits++;
@@ -793,14 +848,14 @@ function kLoop(ts){kRaf=requestAnimationFrame(kLoop);if(!K)return;const dt=Math.
    if(K.banner<=0){K.counting=false;$("#knew").style.display="none";K.lastGood=K.now}}kHud();return}
  if(!K.done){K.rTime-=dt;if(K.rTime<=0){K.rTime=0;kHud();return kEndRound(false)}}
  for(const h of kHoles)if(h.up&&!h.hit){h.t-=dt;if(h.t<=0)kDown(h)}
- if(!K.done){K.spawnT-=dt;if(K.spawnT<=0){kSpawn();K.spawnT=Math.max(.6,1.05-K.ln*.015)*(.7+Math.random()*.6)}}
+ if(!K.done){K.spawnT-=dt;if(K.spawnT<=0){kSpawn();K.spawnT=Math.max(.5,.8-K.ln*.01)*(.7+Math.random()*.6)}}
  kHud()}
 function startKos(){stop();K=null;kHoles.forEach(kDown);kosEl.classList.add("open");document.body.style.overflow="hidden";$("#kcard").innerHTML="";$("#knew").style.display="none";$("#ktoast").style.display="none";
  kMuteIcon();$("#kpause").textContent="⏸";["kprog","kcombo","ktime"].forEach(i=>$("#"+i).textContent="");$("#kscore").textContent="0";$("#ktbar").style.width="100%";
  const L=kGetL();
  kPanel(`<h2>🔨 Köstebek Avı</h2><p style="font-size:19px;margin:2px 0 10px">Harfin köstebeklerine vur, harfi tamamla!</p>
   <div class="prog">✅ ${L.length} / ${YZ.length} harf tamam</div>
-  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${y.c}</span>`).join("")}</div>
+  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${ik(y.c)}</span>`).join("")}</div>
   <button class="bgo" onclick="kStart()">▶ Başla</button><br><button class="breset" onclick="kReset()">Sıfırla</button>`);
  if(!kRaf)kRaf=requestAnimationFrame(kLoop)}
 function kStart(){$("#kpanel").style.display="none";$("#ktoast").style.display="none";$("#kpause").textContent="⏸";
@@ -849,11 +904,11 @@ function tRound(msg){const L=tGetL(),pool=YZ.filter(y=>!L.includes(y.key)),src=p
  Object.assign(T,{target:y,filled:[false,false,false],miss:0,ln:L.length,busy:true,sel:null,cards:tMakeCards(y)});
  const tr=$("#ttrain");tr.innerHTML=tTrainHTML(y);tFit();
  tr.querySelectorAll(".wagon").forEach(w=>w.addEventListener("click",()=>{if(T&&T.sel&&!T.busy)tDrop(T.sel,+w.dataset.q)}));
- tCards.classList.remove("dim");tCards.innerHTML=T.cards.map((c,i)=>`<button class="tcard" data-i="${i}">${c.form}</button>`).join("");
+ tCards.classList.remove("dim");tCards.innerHTML=T.cards.map((c,i)=>`<button class="tcard" data-i="${i}">${ik(c.form)}</button>`).join("");
  tCards.querySelectorAll(".tcard").forEach(c=>{c.addEventListener("pointerdown",e=>tDown(e,c));c.addEventListener("pointermove",tMove);c.addEventListener("pointerup",tUp);c.addEventListener("pointercancel",tUp)});
- $("#tbox").innerHTML=`<span class="big">${y.c}</span><p>Bu harfin başta, ortada, sonda yazılışlarını bul!</p>`;
+ $("#tbox").innerHTML=`<span class="big">${ik(y.c)}</span><p>Bu harfin başta, ortada, sonda yazılışlarını bul!</p>`;
  const m=$("#tmsg");if(msg){m.innerHTML=msg;m.style.display="block";clearTimeout(T.msgT);T.msgT=setTimeout(()=>m.style.display="none",3200)}else m.style.display="none";
- tHud();tArrive()}
+ tHud();tFit();tArrive()}
 function tArrive(){const my=T,tr=$("#ttrain");tr.style.transition="none";tr.style.transform=`translateX(${$(".ttrack").clientWidth}px)`;void tr.offsetWidth;
  tr.classList.add("moving");tr.style.transition="transform 2.4s cubic-bezier(.2,.7,.35,1)";tr.style.transform="translateX(0)";tChuff(true,false);
  setTimeout(()=>{if(T!==my)return;tChuff(false);tr.classList.remove("moving");T.busy=false},2400)}
@@ -880,7 +935,7 @@ function tUp(e){if(!tDrag)return;const d=tDrag;tDrag=null;document.querySelector
 function tDrop(c,q){if(!T||T.busy)return;const card=T.cards[+c.dataset.i],t=T.target,w=$(`#ttrain .wagon[data-q="${q}"]`);tSel(null);
  if(T.filled[q]){tBack(c);tToast("Bu vagon dolu. Başka vagona yükle!");return}
  if(card.y===t&&t.f[q]===card.form){T.filled[q]=true;c.classList.remove("drag");c.style.transition="";c.style.transform="";c.classList.add("used");
-  w.classList.add("full");w.querySelector(".slot").textContent=card.form;w.classList.remove("shine");void w.offsetWidth;w.classList.add("shine");tSpark(w);popSnd(8);tHud();
+  w.classList.add("full");w.querySelector(".slot").innerHTML=ik(card.form);w.classList.remove("shine");void w.offsetWidth;w.classList.add("shine");tSpark(w);popSnd(8);tHud();
   if(T.filled.every(Boolean))tDepart()}
  else{T.miss++;voice(false);tBack(c);c.classList.remove("no");void c.offsetWidth;c.classList.add("no");w.classList.remove("bad");void w.offsetWidth;w.classList.add("bad");
   if(card.y===t){const ps=[0,1,2].filter(p=>t.f[p]===card.form);tToast(`Bu <span class="ar">${card.form}</span> ${t.name} harfinin <b>${ps.map(p=>PN[p].toLowerCase()).join(" ve ")}</b> yazılışı. Kendi vagonunu bul!`)}
@@ -891,7 +946,7 @@ function startTren(){stop();if(T){clearTimeout(T.chT);T.chOn=false}T=null;tDrag=
  const L=tGetL();
  tPanel(`<h2><img class="kizp" src="${KIZ}" alt=""> Harf Treni 🚂</h2><p style="font-size:19px;margin:2px 0 10px">Harfin yazılışlarını kendi vagonuna yükle!</p>
   <div class="prog">✅ ${L.length} / ${YZ.length} harf tamam</div>
-  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${y.c}</span>`).join("")}</div>
+  <div class="chips2">${YZ.map(y=>`<span class="${L.includes(y.key)?"ok":""}" title="${y.name}">${ik(y.c)}</span>`).join("")}</div>
   <button class="bgo" onclick="tStart()">▶ Başla</button><br><button class="breset" onclick="tReset()">Sıfırla</button>`)}
 function tStart(){$("#tpanel").style.display="none";if(T){clearTimeout(T.chT);T.chOn=false}T={target:null,cards:[],filled:[false,false,false],miss:0,ln:0,busy:true,sel:null,over:false};getAC();tRound()}
 function tReset(){if(!confirm("Harf Treni'nde tamamlanan harfler silinecek. Emin misin?"))return;tSetL([]);startTren()}
