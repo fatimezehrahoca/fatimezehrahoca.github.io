@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ailemin Rızası</title>
+<meta name="claude:search" content="Çocuklar için telefonda oynanan, ailemizin ve büyüklerimizin rızası konulu kart kart ilerleyen eğlenceli bir bilgi oyunu. Ne yaparsın soruları, doğru yanlış, dua kelimelerini sıralama, 33 taneli tesbih sayacı ve görev listesi vardır; doğru cevaplar kalp kazandırır. Pembe ve mor renkli, büyük düğmeli bir sayfa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;700;800&family=Amiri:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF1F6;--ink:#3D1A4F;--plum:#3D1A4F;--pink:#FF5C8A;--rose:#FF8FB1;--lil:#E4D2FB;--yl:#FFD23F;--ok:#24965A;--no:#D6336C;--card:#FFFAFC}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:18px/1.45 'Nunito',Verdana,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:'Fredoka',Trebuchet MS,sans-serif}
+button{cursor:pointer;border:0;border-radius:20px;font-weight:600;color:var(--ink);min-height:52px;font-size:20px}
+button:focus-visible{outline:4px solid var(--yl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.donus{display:flex;align-items:center;height:44px;padding:0 16px;background:#3D1A4F;color:#fff;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none}.donus:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}.app{min-height:calc(100% - 44px)!important}</style>
+<a class="donus" href="../">← Listeye dön</a>
+<style>
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;color:#FFF1F6;margin-bottom:12px}
+.bar{flex:1;height:12px;background:#56286B;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--yl));border-radius:9px;transition:width .3s}
+.stars{font:700 20px 'Fredoka';color:var(--rose);white-space:nowrap}
+.card{flex:1;background:var(--bg);border-radius:32px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.tag{font:600 16px 'Fredoka';color:#C2255C;margin:0}
+.card h2{margin:0;font-size:29px;line-height:1.15;color:#7A2D8C}
+.card p{margin:0}
+.big{font-size:22px;font-weight:800}
+.quote{background:var(--card);border-left:8px solid var(--pink);border-radius:20px;padding:16px 18px;font-weight:700}
+.quote small{display:block;font-weight:400;color:#6E4A78;margin-top:6px;font-size:15px}
+.art{align-self:center;width:min(100%,280px);height:auto}
+.ch{display:grid;gap:12px;margin-top:auto}
+.ch button{background:var(--card);box-shadow:0 6px 0 #F5C6D8;padding:14px 16px;font-size:20px;text-align:left;transition:transform .1s}
+.ch.two{grid-template-columns:1fr 1fr}
+.ch.two button{min-height:96px;font-size:24px;text-align:center}
+.ch button:active{transform:translateY(3px)}
+.ch button.ok{background:var(--ok);color:#fff;box-shadow:0 6px 0 #1A6E42}
+.ch button.no{background:var(--no);color:#fff;box-shadow:0 6px 0 #9E1F4E}
+.ch button:disabled{cursor:default}
+.ch button.dim{opacity:.45}
+.fb{border-radius:20px;padding:14px 16px;font-weight:800;animation:in .3s}
+.fb.ok{background:#D9F5E5;color:#14552F}.fb.no{background:#FFE0EA;color:#8E1440}
+.fb small{display:block;font-weight:700;margin-top:4px;color:var(--ink)}
+.nav{display:flex;gap:12px;margin-top:14px}
+.nav button{flex:1}
+#back{background:#56286B;color:#FFF1F6;flex:0 0 96px}
+#next{background:var(--yl)}
+#next:disabled{opacity:.4;cursor:default}
+.ar{font:700 38px/1.8 'Amiri',serif;direction:rtl;text-align:center;color:#7A2D8C;margin:0}
+.ctr{align-self:center;width:150px;height:150px;border-radius:50%;background:var(--pink);color:#fff;font-size:22px;box-shadow:0 10px 0 #B8164F;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ctr b{font-size:52px;line-height:1}
+.ctr:active{transform:translateY(5px);box-shadow:0 5px 0 #B8164F}
+.msg{text-align:center;font:700 22px 'Fredoka';color:var(--pink);min-height:30px}
+.start{background:var(--pink);color:#fff;font-size:26px;min-height:64px;box-shadow:0 8px 0 #B8164F;margin-top:auto}
+.score{font:700 64px 'Fredoka';text-align:center;color:#7A2D8C;margin:0}
+.bigstars{text-align:center;font-size:48px;letter-spacing:6px;color:var(--pink)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;background:var(--card);border:3px dashed var(--rose);border-radius:20px;padding:10px;align-items:center}
+.slots span{background:#7A2D8C;color:#fff;border-radius:14px;padding:8px 14px;font:600 20px 'Fredoka';animation:in .25s}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:var(--yl);padding:8px 18px;box-shadow:0 5px 0 #D9A900}
+.chips button.gone{visibility:hidden}
+.chips button.bad{animation:sh .4s;background:var(--no);color:#fff}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tes{align-self:center;width:min(100%,300px)}
+.task{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:0 5px 0 #F5C6D8;padding:12px 16px;text-align:left;font-size:19px;width:100%}
+.task i{flex:none;width:34px;height:34px;border-radius:10px;border:3px solid var(--rose);display:grid;place-items:center;font-style:normal;color:#fff;font-size:22px}
+.task.on{background:#D9F5E5}.task.on i{background:var(--ok);border-color:var(--ok)}
+.tasks{display:grid;gap:10px}
+</style>
+<div class="app">
+<div class="top"><div class="bar"><i id="pg"></i></div><span class="stars" id="st">♥ 0</span></div>
+<main class="card" id="c"><h2>Yükleniyor…</h2></main>
+<div class="nav"><button id="back" aria-label="Geri">◀ Geri</button><button id="next">İleri ▶</button></div>
+</div>
+<script>
+{
+const FAM='<svg class="art" viewBox="0 0 300 190" aria-hidden="true"><path d="M150 20L40 100h24v80h172v-80h24z" fill="#C9A7F5"/><path d="M150 20L40 100h220z" fill="#7A2D8C"/><rect x="128" y="120" width="44" height="60" rx="8" fill="#FFD23F"/><path d="M150 96c-16-10-24-20-20-28 4-8 14-8 20 0 6-8 16-8 20 0 4 8-4 18-20 28z" fill="#FF5C8A"/><circle cx="40" cy="40" r="8" fill="#FFD23F"/><circle cx="270" cy="50" r="10" fill="#FF8FB1"/><path d="M262 150c0-10 14-14 18-4 4-10 18-6 18 4 0 13-18 22-18 22s-18-9-18-22z" fill="#FF5C8A" transform="translate(-12 0)"/></svg>';
+const HEART='<svg class="art" viewBox="0 0 300 150" aria-hidden="true"><path d="M150 140C70 95 40 60 60 30c16-24 56-28 90 6 34-34 74-30 90-6 20 30-10 65-90 110z" fill="#FF8FB1"/><path d="M150 112c-40-24-56-44-46-60 8-12 28-14 46 4 18-18 38-16 46-4 10 16-6 36-46 60z" fill="#FF5C8A"/><circle cx="40" cy="120" r="8" fill="#FFD23F"/><circle cx="262" cy="118" r="10" fill="#C9A7F5"/></svg>';
+const RAIN='<svg class="art" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke-width="16" stroke-linecap="round"><path d="M30 150a120 120 0 0 1 240 0" stroke="#FF5C8A"/><path d="M50 150a100 100 0 0 1 200 0" stroke="#FFD23F"/><path d="M70 150a80 80 0 0 1 160 0" stroke="#8EE0C8"/><path d="M90 150a60 60 0 0 1 120 0" stroke="#C9A7F5"/></g></svg>';
+const YN=[['Doğru'],['Yanlış']];
+const C=[
+{t:'intro'},
+{t:'info',tag:'Bir hadis öğreniyorum',h:'Allah\'ın rızası',b:HEART+'<div class="quote" style="font-size:24px">Allah\'ın rızası, ailemizin rızasındadır.<small>Peygamberimizin bir hadisinden (Tirmizî)</small></div><p class="big">Rıza ne demek? Birinin bizden memnun olması, gönlünün hoş olması.</p><p>Bizi seven, bize bakan ve bizi büyüten ailemizi mutlu edersek Allah da bizden razı olur!</p>'},
+{t:'info',tag:'Kur\'an ne diyor?',h:'“Öf” bile deme!',b:'<div class="quote">“Onlara “öf!” bile deme, onları azarlama, onlara güzel söz söyle.”<small>İsrâ Sûresi, 23. âyet</small></div><p class="big">“Öf” en küçük kızgınlık sesidir. Allah onu bile istemiyor. Demek ki ailemizdeki büyüklere her zaman tatlı dille konuşmalıyız.</p>'},
+{t:'q',tag:'Sen olsan ne yaparsın?',h:'Oyunun en heyecanlı yerindesin. Evden “Yemek hazır, gel!” diye çağırıyorlar.',o:[['“Geliyorum!” deyip hemen giderim.'],['Duymamış gibi oynamaya devam ederim.'],['“Öf, hep en güzel yerinde!” derim.']],a:0,w:'Büyüklerimiz çağırınca güler yüzle hemen cevap veririz. Oyun bekleyebilir!'},
+{t:'q',tag:'Sen olsan ne yaparsın?',h:'Evin büyüğü işten çok yorgun geldi.',o:[['Hiç bakmadan çizgi filme devam ederim.'],['Kapıyı açar, selam verir, çantasını alırım.'],['Hemen ondan oyuncak isterim.']],a:1,w:'Selam vermek ve yardım etmek büyüklerimizi çok mutlu eder. Bir de bardak su götürürsen tadından yenmez!'},
+{t:'q',tag:'Sen olsan ne yaparsın?',h:'Büyüklerin “Odanı toplar mısın?” dedi ama hiç canın istemiyor.',o:[['“Öf ya!” deyip kapıyı çarparım.'],['Söylenerek yarısını toplarım.'],['“Tamam” der, güzelce toplarım.']],a:2,w:'Canımız istemese de büyüklerimizi kırmayız. Allah da bundan razı olur.'},
+{t:'q',tag:'Sen olsan ne yaparsın?',h:'Ailenden birine karşı yanlış davrandın ve onu üzdün.',o:[['Hiçbir şey olmamış gibi davranırım.'],['Özür diler, sarılır, elini öperim.'],['O da beni üzdü, derim.']],a:1,w:'Hata yapabiliriz. Önemli olan özür dileyip gönüllerini almaktır.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Büyüklerimizin sözünü sadece onlar bizi görürken dinleriz.',o:YN,a:1,w:'Allah her zaman görür. Biz onlar görmese de sözlerini dinleriz.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Ailemize ve büyüklerimize iyilik yapmak, Allah\'ın sevdiği güzel bir iştir.',o:YN,a:0,w:'Büyüklerimize yaptığımız her iyiliği Allah görür ve sever.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Büyüklerimiz yaşlanınca onlara daha çok yardım etmeliyiz.',o:YN,a:0,w:'Onlar küçükken bize baktı, büyüyünce de biz onlara bakarız.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Büyüklerimiz konuşurken sözlerini kesebiliriz.',o:YN,a:1,w:'Sözlerini kesmeden, sabırla dinleriz. Sonra biz konuşuruz.'},
+{t:'dua'},
+{t:'order'},
+{t:'q',tag:'Dua bilgisi',h:'Rabbir ham hümee duası hangi surede geçer?',o:[['Fâtiha Sûresi'],['İsrâ Sûresi'],['İhlâs Sûresi']],a:1,w:'İsrâ Sûresi, 24. âyet. Allah bu duayı bize Kur\'an\'da öğretiyor.'},
+{t:'q',tag:'Dua bilgisi',h:'Bu duada kimin için dua ediyoruz?',o:[['Arkadaşlarımız için'],['Bizi küçükken büyütenler için'],['Öğretmenimiz için']],a:1,w:'“Rabbim, onlar beni küçükken nasıl yetiştirdilerse Sen de onlara öyle merhamet et.”'},
+{t:'zikir'},
+{t:'q',tag:'Zikir bilgisi',h:'“Sübhânallah” ne demektir?',o:[['Allah en büyüktür'],['Allah her türlü eksiklikten uzaktır'],['Allah\'a hamdolsun']],a:1,w:'“Allah en büyüktür” Allâhu Ekber, “Allah\'a hamdolsun” Elhamdülillâh demektir.'},
+{t:'q',tag:'Ne dersin?',h:'Yağmurdan sonra gökyüzünde kocaman bir gökkuşağı gördün!',pre:RAIN,o:[['Sübhânallah!'],['Hiçbir şey demem.'],['Öf!']],a:0,w:'Allah\'ın yarattığı güzellikleri görünce “Sübhânallah!” deriz.'},
+{t:'tasks'},
+{t:'end'}
+];
+const NQ=C.filter(x=>x.t==='q').length+1;
+const $=s=>document.querySelector(s),card=$('#c');
+let i=0,st=0,done={},ordDone=false,tc=0,dc=0,tk={};
+const WORDS=['Rabbir','ham','hümee','kemee','rabbeyeenii','sağıyraa'];
+function prog(){$('#pg').style.width=(i/(C.length-1)*100)+'%';$('#st').textContent='♥ '+st;$('#back').style.visibility=i===0?'hidden':'visible'}
+function beads(n){let s='';for(let k=0;k<33;k++){const a=k/33*Math.PI*2-Math.PI/2,x=150+120*Math.cos(a),y=150+120*Math.sin(a);s+=`<circle id="b${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${k<n?'#FF5C8A':'#E4D2FB'}"/>`}
+ return `<svg class="tes" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="#C9A7F5" stroke-width="3"/>${s}<text x="150" y="168" text-anchor="middle" font-family="Fredoka" font-size="54" font-weight="700" fill="#7A2D8C" id="tn">${n}</text></svg>`}
+function render(){
+ const c=C[i];let h='',lock=false;
+ if(c.t==='intro')h=`${FAM}<p class="tag">Kur'an Kursu</p><h2 style="font-size:38px">Ailemin Rızası</h2><p class="big">Ailemizi mutlu etmenin yollarını öğrenelim, soruları bilelim, kalpleri toplayalım! Sonunda güzel bir dua ve zikir seni bekliyor.</p><button class="start" id="go">Başla!</button>`;
+ else if(c.t==='info')h=`<p class="tag">${c.tag}</p><h2>${c.h}</h2>${c.b}`;
+ else if(c.t==='q'){const two=c.o.length===2&&c.o[0][0].length<8;
+  h=`<p class="tag">${c.tag}</p><h2>${c.h}</h2>${c.pre||''}<div class="ch ${two?'two':''}">${c.o.map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join('')}</div><div id="fb"></div>`;lock=!(i in done)}
+ else if(c.t==='dua')h=`<p class="tag">Bir dua öğreniyorum</p><h2>Bizi büyütenler için dua</h2><p class="ar" lang="ar">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p><p class="big" style="text-align:center;color:#C2255C">Rabbir ham hümee kemee rabbeyeenii sağıyraa</p><div class="quote">“Rabbim! Onlar beni küçükken nasıl şefkatle büyüttülerse, Sen de onlara öyle merhamet et.”<small>İsrâ Sûresi, 24. âyet</small></div><p style="text-align:center">Her okuyuşta kalbe dokun. 3 kez oku!</p><button class="ctr" id="dc"><b id="dn">${dc}</b>/ 3</button><div class="msg" id="dm">${dc>=3?'Âmin! Ailen çok sevinecek.':''}</div>`;
+ else if(c.t==='order'){h=`<p class="tag">Duayı diz!</p><h2>Kelimeleri doğru sıraya koy</h2><p>Duanın kelimeleri karıştı! Baştan sona doğru sırayla dokun.</p><div class="slots" id="sl"></div><div class="chips" id="cp"></div><div id="fb"></div>`;lock=!ordDone}
+ else if(c.t==='zikir')h=`<p class="tag">Günün zikri</p><p class="ar" lang="ar">سُبْحَانَ اللّٰهِ</p><h2 style="text-align:center">Sübhânallah</h2><p class="big" style="text-align:center">“Allah her türlü eksiklikten uzaktır. O mükemmeldir.”</p><p style="text-align:center">Tesbihe her dokunuşta bir kez “Sübhânallah” de. 33'e kadar sayabilir misin?</p><button id="tb" style="background:none;padding:0;align-self:center;min-height:0" aria-label="Tesbih tanesi çek">${beads(tc)}</button><div class="msg" id="tm">${tc>=33?'Maşallah! 33 kez Sübhânallah dedin.':''}</div>`;
+ else if(c.t==='tasks'){const T=['Ailemdeki büyüklere sarıldım','“Öf” demeden söyleneni yaptım','Sofrayı kurmaya yardım ettim','Büyüklerimin elini öptüm','Rabbir ham hümee duasını okudum','Evdekilere bir bardak su verdim'];
+  h=`<p class="tag">Rıza görevlerim</p><h2>Bugün hangilerini yapacaksın?</h2><p>Yaptıkça dokun, işaretle!</p><div class="tasks">${T.map((t,k)=>`<button class="task ${tk[k]?'on':''}" data-k="${k}"><i>${tk[k]?'✓':''}</i>${t}</button>`).join('')}</div><div class="msg" id="km"></div>`}
+ else if(c.t==='end'){const r=st/NQ,n=r>=.9?3:r>=.6?2:1;
+  h=`<p class="tag">Bitti!</p><h2 style="text-align:center">${n===3?'Maşallah, harikasın!':n===2?'Aferin, çok iyi!':'Güzel bir başlangıç!'}</h2><div class="bigstars">${'♥'.repeat(n)}${'♡'.repeat(3-n)}</div><p class="score">${st} / ${NQ}</p><p class="big" style="text-align:center">Bu akşam büyüklerinin elini öp ve onlar için “Rabbir ham hümee” duasını oku!</p><button class="start" id="again">Baştan oyna</button>`}
+ card.innerHTML=h;card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ $('#next').disabled=lock;$('#next').style.visibility=(i===0||i===C.length-1)?'hidden':'visible';prog();
+ if(c.t==='q'){if(i in done)show(c,done[i],false);else card.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>pick(c,+b.dataset.k))}
+ if(c.t==='order')order();
+ const go=$('#go');if(go)go.onclick=()=>{i++;render()};
+ const ag=$('#again');if(ag)ag.onclick=()=>{i=0;st=0;done={};ordDone=false;tc=0;dc=0;tk={};render()};
+ const d=$('#dc');if(d)d.onclick=()=>{dc++;$('#dn').textContent=dc;if(dc>=3)$('#dm').textContent='Âmin! Ailen çok sevinecek.'};
+ const tb=$('#tb');if(tb)tb.onclick=()=>{if(tc>=33)return;const b=$('#b'+tc);if(b)b.setAttribute('fill','#FF5C8A');tc++;$('#tn').textContent=tc;if(tc===33)$('#tm').textContent='Maşallah! 33 kez Sübhânallah dedin.'};
+ card.querySelectorAll('.task').forEach(b=>b.onclick=()=>{const k=b.dataset.k;tk[k]=!tk[k];b.classList.toggle('on',!!tk[k]);b.querySelector('i').textContent=tk[k]?'✓':'';const n=Object.values(tk).filter(Boolean).length;$('#km').textContent=n===6?'Maşallah! Allah senden razı olsun!':n?n+' görev tamam!':''});
+}
+function order(){
+ const sl=$('#sl'),cp=$('#cp');let pos=ordDone?WORDS.length:0;
+ const draw=()=>{sl.innerHTML=WORDS.slice(0,pos).map(w=>`<span>${w}</span>`).join('')};
+ const sh=['kemee','sağıyraa','hümee','Rabbir','rabbeyeenii','ham'];
+ cp.innerHTML=sh.map(w=>`<button class="${WORDS.indexOf(w)<pos?'gone':''}" data-w="${w}">${w}</button>`).join('');draw();
+ if(ordDone)fin(false);
+ cp.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ordDone||b.classList.contains('gone'))return;
+  if(b.dataset.w===WORDS[pos]){pos++;b.classList.add('gone');draw();if(pos===WORDS.length){ordDone=true;st++;fin(true)}}
+  else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}});
+ function fin(f){$('#fb').innerHTML='<div class="fb ok">Maşallah, duayı doğru dizdin! ♥<small>Rabbir ham hümee kemee rabbeyeenii sağıyraa</small></div>';$('#next').disabled=false;prog()}
+}
+function pick(c,k){done[i]=k;if(k===c.a)st++;show(c,k,true);$('#next').disabled=false;prog()}
+function show(c,k,fresh){
+ card.querySelectorAll('.ch button').forEach((b,j)=>{b.disabled=true;if(j===c.a)b.classList.add('ok');else if(j===k)b.classList.add('no');else b.classList.add('dim')});
+ const ok=k===c.a;$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?['Aferin, bildin! ♥','Süpersin! ♥','Maşallah, doğru! ♥'][i%3]:'Olmadı! Doğrusu: '+c.o[c.a][0]}<small>${c.w}</small></div>`;
+ if(fresh)$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('#next').onclick=()=>{if(!$('#next').disabled&&i<C.length-1){i++;render();scrollTo(0,0)}};
+$('#back').onclick=()=>{if(i>0){i--;render();scrollTo(0,0)}};
+let sx=null;card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+card.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70&&!e.target.closest('.chips,#tb'))(d<0?$('#next'):$('#back')).click()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#back').click()});
+render();
+}
+</script>
+</body>
+</html>

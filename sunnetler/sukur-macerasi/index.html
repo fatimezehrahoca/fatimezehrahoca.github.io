@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şükür Macerası</title>
+<meta name="claude:search" content="Çocuklar için şükür ve salavat konulu oyunlu bir etkinlik sayfası. Çocuklar balon patlatır, kartları doğru kutuya ayırır, kısa bir hikâyenin sorularını yanıtlar, ayet yapbozunu çözer, salavat zinciri yapar ve şükür kavanozuna not ekler. Parlak gökyüzü mavisi, güneş sarısı ve pembe renklerle, yuvarlak harflerle hazırlanmış bir din kültürü oyun sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#36a3f0,#14406e);--tint:light-dark(#e4f3ff,#0f2744);--paper:light-dark(#ffffff,#0b1a2d);--card:light-dark(#ffffff,#18324f);--ink:light-dark(#1b2440,#f2f6ff);--soft:light-dark(#55607d,#b9c6dd);--sun:#ffc93c;--pink:#ff5d82;--ok:#2fbf71;--line:light-dark(#d6e6f5,#2a4668)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,6vw,44px)}
+section{padding:48px 16px}section>div{max-width:900px;margin:auto}
+section:nth-of-type(even){background:var(--tint)}
+.ar{font-family:Amiri,serif;font-size:clamp(30px,8vw,46px);direction:rtl;line-height:1.6;text-align:center;margin:.2em 0}
+.box{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 6px 0 var(--line)}
+button,input{font:inherit;font-size:17px}
+.btn{min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #c93a5c}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c93a5c}
+.btn.alt{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #c99a1a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.lead{color:var(--soft);margin:0 0 18px}
+.star{display:none;margin-top:14px;font-weight:800;color:var(--ok)}.star.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.donus{display:flex;align-items:center;height:44px;padding:0 16px;background:#14406e;color:#fff;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none}.donus:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}</style>
+<a class="donus" href="../">← Listeye dön</a>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--sky);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:800}
+#top b{font-family:"Baloo 2";font-size:20px}
+#stars{display:flex;gap:2px;font-size:20px;letter-spacing:1px}
+.hero{background:var(--sky);color:#fff;padding:28px 16px 40px;text-align:center}
+.hero h1{font-size:clamp(40px,10vw,64px)}
+.hero p{max-width:560px;margin:0 auto 20px;font-size:18px}
+.hero svg{width:min(340px,80vw);height:auto;display:block;margin:0 auto 12px}
+</style>
+<header id="top"><b>Şükür Macerası</b><span id="stars" aria-label="Yıldızların"></span></header>
+<div class="hero">
+<svg viewBox="0 0 300 240" aria-hidden="true">
+<circle cx="240" cy="50" r="30" fill="#ffc93c"/><g stroke="#ffc93c" stroke-width="5" stroke-linecap="round"><path d="M240 6v8M240 86v8M196 50h8M276 50h8M209 19l6 6M265 75l6 6M271 19l-6 6M215 75l-6 6"/></g>
+<ellipse cx="60" cy="60" rx="34" ry="14" fill="#fff" opacity=".85"/><ellipse cx="82" cy="52" rx="22" ry="14" fill="#fff" opacity=".85"/>
+<rect x="105" y="78" width="90" height="18" rx="6" fill="#ff5d82"/>
+<path d="M100 98h100c8 0 12 8 12 16v90c0 14-10 24-24 24h-76c-14 0-24-10-24-24v-90c0-8 4-16 12-16z" fill="#fff" opacity=".35" stroke="#fff" stroke-width="4"/>
+<g><rect x="112" y="170" width="30" height="18" rx="4" fill="#ffc93c" transform="rotate(-12 127 179)"/><rect x="146" y="176" width="34" height="18" rx="4" fill="#ff5d82" transform="rotate(8 163 185)"/><rect x="124" y="196" width="34" height="18" rx="4" fill="#2fbf71" transform="rotate(4 141 205)"/><rect x="160" y="150" width="28" height="18" rx="4" fill="#fff" transform="rotate(-6 174 159)"/><rect x="118" y="142" width="30" height="18" rx="4" fill="#9fd8ff" transform="rotate(10 133 151)"/></g>
+<path d="M150 112l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffc93c"/>
+<path d="M60 150c-8-10-24-2-16 10l16 16 16-16c8-12-8-20-16-10z" fill="#ff5d82"/>
+<path d="M250 160c-6-8-18-2-12 8l12 12 12-12c6-10-6-16-12-8z" fill="#fff"/>
+</svg>
+<h1>Şükür Macerası</h1>
+<p>Nimetleri bul, oyunları tamamla, yıldızları topla! Her oyunun sonunda bir yıldız kazanırsın.</p>
+<button class="btn alt" onclick="document.getElementById('ayet').scrollIntoView({behavior:'smooth'})">Maceraya başla</button>
+</div>
+
+<section id="ayet"><div>
+<h2>1. Ayetimizi öğrenelim</h2>
+<p class="lead">Ayeti yüksek sesle oku. Her okuyuşta butona dokun. 3 kez okuyunca yıldız senin!</p>
+<div class="box">
+<p class="ar">لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ</p>
+<p style="text-align:center;font-weight:800;font-size:20px;margin:0">Le in şekertüm le ezîdenneküm.</p>
+<p style="text-align:center;margin:.4em 0 0">“Eğer şükrederseniz, size verdiğim nimetleri daha da artırırım.”<br><small style="color:var(--soft)">İbrahim Suresi, 7. ayet (çocuklar için sade anlamı)</small></p>
+</div>
+<p style="text-align:center;margin-top:18px"><button class="btn" id="readBtn">Okudum! (<span id="readN">0</span>/3)</button></p>
+<p class="star" id="s-ayet">Harika! Ayeti 3 kez okudun. ⭐</p>
+</div></section>
+
+<style>
+#field{position:relative;height:360px;border-radius:24px;overflow:hidden;background:linear-gradient(var(--sky),light-dark(#bfe4ff,#1d4f80));touch-action:manipulation}
+.bal{position:absolute;bottom:-110px;width:92px;height:110px;border:0;border-radius:50% 50% 46% 46%;color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rise linear forwards;padding:4px;line-height:1.1}
+.bal span{font-size:30px}
+.bal::after{content:"";position:absolute;bottom:-26px;left:50%;width:2px;height:26px;background:#fff8}
+@keyframes rise{to{transform:translateY(-500px)}}
+.pop{position:absolute;font-family:"Baloo 2";font-weight:800;color:#fff;font-size:22px;pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 0 #0004}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+#fieldMsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:16px;font-weight:800}
+</style>
+<section><div>
+<h2>2. Şükür balonları</h2>
+<p class="lead">Gökyüzüne nimet balonları uçuyor. Her balona dokun ve <b>“Elhamdülillah!”</b> de. 10 balon patlat!</p>
+<div id="field"><div id="fieldMsg"><span style="font-size:20px">Hazır mısın?</span><button class="btn alt" id="balStart">Balonları uçur</button></div></div>
+<p style="font-weight:800;text-align:center">Patlayan balon: <span id="balN">0</span>/10</p>
+<p class="star" id="s-balon">Elhamdülillah! 10 nimet için şükrettin. ⭐</p>
+</div></section>
+
+<style>
+#wayCard{font-size:21px;font-weight:800;text-align:center;min-height:96px;display:flex;align-items:center;justify-content:center}
+#ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#ways button{min-height:88px;border:0;border-radius:20px;font-weight:800;cursor:pointer;color:#fff;font-size:16px;padding:8px}
+#ways button span{display:block;font-size:30px}
+#wayFb{text-align:center;font-weight:800;min-height:1.6em;margin:12px 0 0}
+</style>
+<section><div>
+<h2>3. Şükrün üç yolu</h2>
+<p class="lead">Şükür dilimizle, kalbimizle ve davranışımızla olur. Kartı oku, doğru kutuya dokun.</p>
+<div class="box"><p style="margin:0;color:var(--soft);text-align:center">Kart <span id="wayI">1</span>/7</p><div id="wayCard"></div></div>
+<div id="ways">
+<button data-w="dil" style="background:#36a3f0"><span>🗣️</span>Dilimizle</button>
+<button data-w="kalp" style="background:#ff5d82"><span>❤️</span>Kalbimizle</button>
+<button data-w="davranis" style="background:#2fbf71"><span>🤲</span>Davranışımızla</button>
+</div>
+<p id="wayFb" aria-live="polite"></p>
+<p class="star" id="s-yol">Süpersin! Şükrün üç yolunu öğrendin. ⭐</p>
+</div></section>
+
+<style>
+.q{margin:18px 0 0}.q p{font-weight:800;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:48px;text-align:start;padding:10px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:light-dark(#ffe1e8,#4a1f2b);border-color:var(--pink)}
+</style>
+<section><div>
+<h2>4. Elif'in beslenme çantası</h2>
+<div class="box">
+<p style="margin-top:0">Elif bir gün beslenme çantasını açtı ve yüzünü buruşturdu: “Yine peynirli ekmek!” Yanında oturan arkadaşı Zehra'nın o gün beslenmesi yoktu. Elif bunu fark edince bir an durdu. Ekmeğini ikiye böldü, yarısını Zehra'ya uzattı. Zehra gülümseyerek “Teşekkür ederim Elif!” dedi.</p>
+<p style="margin-bottom:0">Elif o gün peynirli ekmeğin hiç bu kadar lezzetli olmadığını düşündü. Akşam annesine sarılıp “Beslenmemi hazırladığın için teşekkür ederim” dedi ve içinden “Elhamdülillah” diye şükretti.</p>
+</div>
+<div id="quiz"></div>
+<p class="star" id="s-hikaye">Tebrikler! Hikâyeyi çok iyi anladın. ⭐</p>
+</div></section>
+
+<style>
+#slots,#chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px}
+#slots{background:var(--card);border:3px dashed var(--line);border-radius:20px;padding:12px;margin-bottom:14px}
+.chip{min-height:52px;padding:8px 18px;border:0;border-radius:14px;background:var(--sun);color:#3a2a00;font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 4px 0 #c99a1a}
+.chip.in{background:var(--sky);color:#fff;box-shadow:0 4px 0 light-dark(#1f78b8,#0a2747)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<section><div>
+<h2>5. Ayet yapbozu</h2>
+<p class="lead">Kelimelere doğru sırayla dokun ve ayeti tamamla. Yanlış olursa kelime geri döner.</p>
+<div id="slots" aria-live="polite"></div>
+<div id="chips"></div>
+<p style="text-align:center"><button class="btn alt" id="puzReset">Baştan başla</button></p>
+<p class="star" id="s-yapboz">Mükemmel! “Le in şekertüm le ezîdenneküm.” ⭐</p>
+</div></section>
+
+<style>
+#chain{display:flex;flex-wrap:wrap;justify-content:center;padding:14px 4px;min-height:80px}
+.ring{width:38px;height:38px;border-radius:50%;border:8px solid;margin:0 -7px 8px;animation:pin .35s ease-out}
+@keyframes pin{from{transform:scale(0)}}
+#salBtn{font-size:19px;padding:14px 28px}
+</style>
+<section><div>
+<h2>6. Salavat zinciri</h2>
+<p class="lead">Peygamberimizi (s.a.v.) çok seviyoruz! Her salavat getirdiğinde butona dokun, zincirine bir halka eklensin. 33 halka yap!</p>
+<div class="box">
+<p class="ar">اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ</p>
+<p style="text-align:center;font-weight:800;font-size:20px;margin:0">Allâhümme salli alâ seyyidinâ Muhammed.</p>
+<p style="text-align:center;margin:.4em 0 0">“Allah'ım, efendimiz Muhammed'e rahmet ve selam eyle.”</p>
+</div>
+<div id="chain" aria-hidden="true"></div>
+<p style="text-align:center"><button class="btn" id="salBtn">Salavat getirdim</button></p>
+<p style="text-align:center;font-weight:800">Halka sayısı: <span id="salN">0</span>/33</p>
+<p class="star" id="s-salavat">Maşallah! 33 salavat getirdin. ⭐</p>
+</div></section>
+
+<style>
+#jarRow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:560px){#jarRow{grid-template-columns:1fr}#jar{margin:auto}}
+#jar{width:180px}
+#jarForm{display:flex;gap:8px;flex-wrap:wrap}
+#jarForm input{flex:1 1 180px;min-height:48px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);color:var(--ink)}
+#notes{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#notes li{padding:6px 12px;border-radius:10px;font-weight:700;color:#1b2440}
+</style>
+<section><div>
+<h2>7. Şükür kavanozu</h2>
+<p class="lead">Bugün hangi nimet için şükrediyorsun? Yaz ve kavanoza at. 3 not ekleyince yıldız kazanırsın.</p>
+<div id="jarRow">
+<svg id="jar" viewBox="0 0 180 220" aria-hidden="true"><rect x="45" y="6" width="90" height="22" rx="6" fill="#ff5d82"/><path d="M40 30h100c10 0 16 10 16 20v130c0 18-12 32-30 32H54c-18 0-30-14-30-32V50c0-10 6-20 16-20z" fill="var(--tint)" stroke="var(--sky)" stroke-width="5"/><g id="slips"></g></svg>
+<div>
+<form id="jarForm"><input id="jarIn" maxlength="40" placeholder="Örneğin: Annemin sıcak çorbası" aria-label="Şükrettiğin nimet"><button class="btn">Kavanoza at</button></form>
+<ul id="notes"></ul>
+</div></div>
+<p class="star" id="s-kavanoz">Kavanozun şükürle doluyor! ⭐</p>
+</div></section>
+
+<style>
+#cert{text-align:center;border:5px solid var(--sun);border-radius:28px;padding:26px 18px;background:var(--card)}
+#cert h3{font-size:clamp(28px,7vw,40px);color:var(--pink)}
+#bigStars{font-size:34px;letter-spacing:2px;margin:6px 0}
+#nameIn{min-height:48px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);color:var(--ink);text-align:center;width:min(320px,100%)}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+<section><div>
+<h2>8. Şükür kahramanı rozeti</h2>
+<p class="lead">Adını yaz, rozetini gör!</p>
+<p style="text-align:center"><input id="nameIn" maxlength="30" placeholder="Adın" aria-label="Adın"></p>
+<div id="cert">
+<h3>Şükür Kahramanı</h3>
+<p style="font-size:22px;font-weight:800;margin:0" id="certName">Sevgili kahraman</p>
+<p id="bigStars"></p>
+<p style="margin:0 0 12px"><span id="certN">0</span>/7 yıldız topladın!</p>
+<p style="font-style:italic;max-width:520px;margin:0 auto">“Allah'ım, bize verdiğin bütün güzellikler için sana teşekkür ederiz. Bizi şükreden kullarından eyle. Peygamberimizi sevmeyi ve onun gibi güzel ahlaklı olmayı bize nasip eyle. Âmin.”</p>
+</div>
+<p style="text-align:center;margin-top:18px"><button class="btn alt" id="resetAll">Her şeyi sıfırla</button></p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEYS=['ayet','balon','yol','hikaye','yapboz','salavat','kavanoz'];
+let S={done:{},read:0,sal:0,jar:[],name:''};
+let ac;
+function snd(f=600,d=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.6,ac.currentTime+d);g.gain.value=.15;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#ffc93c','#ff5d82','#36a3f0','#2fbf71','#fff'];for(let i=0;i<40;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function win(k){if(!S.done[k]){S.done[k]=1;confetti();[523,659,784].forEach((f,i)=>setTimeout(()=>snd(f,.18),i*120))}draw()}
+function draw(){
+ const n=KEYS.filter(k=>S.done[k]).length;
+ $('stars').textContent=KEYS.map(k=>S.done[k]?'★':'☆').join('');
+ $('bigStars').textContent=$('stars').textContent;$('certN').textContent=n;
+ KEYS.forEach(k=>$('s-'+k).classList.toggle('on',!!S.done[k]));
+ $('readN').textContent=Math.min(S.read,3);
+ $('salN').textContent=S.sal;
+ const col=['#ffc93c','#ff5d82','#36a3f0','#2fbf71'];
+ $('chain').innerHTML=Array.from({length:S.sal},(_,i)=>`<i class="ring" style="border-color:${col[i%4]}"></i>`).join('');
+ const sc=['#ffc93c','#ff5d82','#9fd8ff','#2fbf71','#ffffff'];
+ $('slips').innerHTML=S.jar.slice(0,24).map((_,i)=>{const r=Math.floor(i/4),c=i%4;return `<rect x="${38+c*26}" y="${182-r*26}" width="24" height="16" rx="3" fill="${sc[i%5]}" stroke="#0002" transform="rotate(${(i*37%24)-12} ${50+c*26} ${190-r*26})"/>`}).join('');
+ $('notes').innerHTML=S.jar.map((t,i)=>`<li style="background:${sc[i%5]}">${esc(t)}</li>`).join('');
+ $('certName').textContent=S.name?S.name:'Sevgili kahraman';
+ if($('nameIn').value!==S.name)$('nameIn').value=S.name;
+}
+
+/* 1 ayet */
+$('readBtn').onclick=()=>{S.read++;snd(500+S.read*80);if(S.read>=3)win('ayet');draw()};
+
+/* 2 balonlar */
+const NIM=[['🍞','Ekmek'],['💧','Su'],['👀','Gözlerim'],['👨‍👩‍👧','Ailem'],['🏠','Evim'],['🍎','Elma'],['☀️','Güneş'],['📚','Kitaplarım'],['🤝','Arkadaşlarım'],['💪','Sağlığım'],['🌧️','Yağmur'],['🐱','Hayvanlar'],['👂','Kulaklarım'],['🌳','Ağaçlar']];
+const BC=['#ff5d82','#ffb020','#7a5cff','#2fbf71','#ff7a45','#e04fd0'];
+let popped=0,timer=null;
+function spawn(){
+ const f=$('field'),b=document.createElement('button'),[e,t]=NIM[Math.floor(Math.random()*NIM.length)];
+ b.className='bal';b.style.left=Math.random()*(f.clientWidth-96)+'px';b.style.background=BC[Math.floor(Math.random()*BC.length)];
+ b.style.animationDuration=(5+Math.random()*2.5)+'s';b.innerHTML=`<span>${e}</span>${t}`;b.setAttribute('aria-label',t+' balonu');
+ b.onclick=()=>{const r=b.getBoundingClientRect(),fr=f.getBoundingClientRect(),p=document.createElement('div');p.className='pop';p.textContent='Elhamdülillah!';p.style.left=Math.max(0,r.left-fr.left-20)+'px';p.style.top=(r.top-fr.top)+'px';f.appendChild(p);setTimeout(()=>p.remove(),1000);b.remove();snd(700);popped++;$('balN').textContent=popped;if(popped>=10)endBal()};
+ b.onanimationend=()=>b.remove();f.appendChild(b);
+}
+function endBal(){clearInterval(timer);timer=null;$('field').querySelectorAll('.bal').forEach(x=>x.remove());$('fieldMsg').style.display='flex';$('fieldMsg').querySelector('span').textContent='Elhamdülillah! Hepsini yakaladın!';$('balStart').textContent='Tekrar oyna';win('balon')}
+$('balStart').onclick=()=>{popped=0;$('balN').textContent=0;$('fieldMsg').style.display='none';spawn();timer=setInterval(spawn,950)};
+
+/* 3 şükrün yolları */
+const WAYS=[['“Elhamdülillah” demek','dil'],['Öğretmenine “Teşekkür ederim” demek','dil'],['Tabağındaki yemeği israf etmemek','davranis'],['Oyuncağını arkadaşınla paylaşmak','davranis'],['Güzel bir günün Allah\'ın hediyesi olduğunu bilip sevinmek','kalp'],['Gökyüzüne bakıp “Ne güzel yaratılmış!” diye hayran olmak','kalp'],['Musluğu açık bırakmamak','davranis']].sort(()=>Math.random()-.5);
+const WN={dil:'dilimizle',kalp:'kalbimizle',davranis:'davranışımızla'};
+let wi=0;
+function showWay(){if(wi>=WAYS.length){$('wayCard').textContent='Bütün kartları bitirdin! 🎉';$('wayI').textContent=WAYS.length;return}$('wayCard').textContent=WAYS[wi][0];$('wayI').textContent=wi+1}
+document.querySelectorAll('#ways button').forEach(b=>b.onclick=()=>{
+ if(wi>=WAYS.length)return;const right=WAYS[wi][1];
+ if(b.dataset.w===right){snd(760);$('wayFb').style.color='var(--ok)';$('wayFb').textContent='Doğru! Bu, '+WN[right]+' şükürdür.';wi++;showWay();if(wi>=WAYS.length)win('yol')}
+ else{snd(220,.2);$('wayFb').style.color='var(--pink)';$('wayFb').textContent='Bir daha düşün! 🤔';b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}
+});
+showWay();
+
+/* 4 hikâye soruları */
+const QZ=[['Elif önce neden mutsuzdu?',['Beslenmesinde yine peynirli ekmek vardı','Okula geç kalmıştı','Kalemini kaybetmişti'],0],['Elif, Zehra\'nın beslenmesi olmadığını görünce ne yaptı?',['Ekmeğini çantasına sakladı','Ekmeğinin yarısını Zehra\'ya verdi','Başka bir masaya oturdu'],1],['Akşam Elif kime teşekkür etti?',['Hiç kimseye','Sadece kendine','Annesine ve Allah\'a'],2]];
+const solved=new Set();
+$('quiz').innerHTML=QZ.map(([q,o],i)=>`<div class="q box"><p>${i+1}. ${q}</p><div class="opts">${o.map((t,j)=>`<button data-q="${i}" data-j="${j}">${t}</button>`).join('')}</div></div>`).join('');
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=+b.dataset.q;if(solved.has(q))return;
+ if(+b.dataset.j===QZ[q][2]){b.classList.add('ok');snd(760);solved.add(q);if(solved.size===QZ.length)win('hikaye')}else{b.classList.add('no');snd(220,.2)}};
+
+/* 5 yapboz */
+const WORDS=['Le in','şekertüm','le','ezîdenneküm'];let got=0;
+function puz(){got=0;$('slots').innerHTML='';const sh=WORDS.map((w,i)=>[w,i]).sort(()=>Math.random()-.5);$('chips').innerHTML=sh.map(([w,i])=>`<button class="chip" data-i="${i}">${w}</button>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(+b.dataset.i===got){got++;b.classList.add('in');$('slots').appendChild(b);snd(600+got*90);if(got===WORDS.length)win('yapboz')}
+ else{b.classList.add('shake');snd(220,.2);setTimeout(()=>b.classList.remove('shake'),400)}};
+$('puzReset').onclick=puz;puz();
+
+/* 6 salavat */
+$('salBtn').onclick=()=>{S.sal++;snd(520+(S.sal%5)*70);if(S.sal>=33)win('salavat');draw()};
+
+/* 7 kavanoz */
+$('jarForm').onsubmit=e=>{e.preventDefault();const v=$('jarIn').value.trim();if(!v)return;S.jar.push(v);$('jarIn').value='';snd(660);if(S.jar.length>=3)win('kavanoz');draw()};
+
+/* 8 rozet */
+$('nameIn').oninput=()=>{S.name=$('nameIn').value.trim();$('certName').textContent=S.name||'Sevgili kahraman'};
+let sure=0;$('resetAll').onclick=()=>{if(!sure){sure=1;$('resetAll').textContent='Emin misin? Tekrar dokun';setTimeout(()=>{sure=0;$('resetAll').textContent='Her şeyi sıfırla'},3000);return}sure=0;$('resetAll').textContent='Her şeyi sıfırla';S={done:{},read:0,sal:0,jar:[],name:''};save();puz();wi=0;showWay();solved.clear();document.querySelectorAll('.opts button').forEach(b=>b.className='');$('balN').textContent=0;draw()};
+
+function save(){try{localStorage.setItem('sukur-macerasi',JSON.stringify(S))}catch(e){}}
+const _draw=draw;draw=function(){_draw();save()};
+function start(d){
+ let st=d&&d.S;if(!st){try{st=JSON.parse(localStorage.getItem('sukur-macerasi')||'null')}catch(e){}}
+ if(st)S=Object.assign(S,st);draw();
+ window.claude?.hot?.snapshot?.(()=>({S}));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

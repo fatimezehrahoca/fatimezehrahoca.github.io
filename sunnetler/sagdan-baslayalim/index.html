@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sağdan Başlayalım</title>
+<meta name="claude:search" content="Çocuklar için telefonda oynanan, sağ tarafı kullanma sünneti ve Hasbünallah zikri hakkında kart kart ilerleyen eğlenceli bir bilgi oyunu. Sağ mı sol mu, doğru mu yanlış mı ve şıklı sorularda cevaplar dokununca açılır, yıldız toplanır. Pembe ve mor renkli, büyük düğmeli bir sayfa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;700;800&family=Amiri:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFF1F6;--ink:#3D1A4F;--plum:#3D1A4F;--pink:#FF5C8A;--rose:#FF8FB1;--lil:#E4D2FB;--yl:#FFD23F;--ok:#24965A;--no:#D6336C;--card:#FFFAFC}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:18px/1.45 'Nunito',Verdana,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:'Fredoka',Trebuchet MS,sans-serif}
+button{cursor:pointer;border:0;border-radius:20px;font-weight:600;color:var(--ink);min-height:52px;font-size:20px}
+button:focus-visible{outline:4px solid var(--yl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.donus{display:flex;align-items:center;height:44px;padding:0 16px;background:#3D1A4F;color:#fff;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none}.donus:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}.app{min-height:calc(100% - 44px)!important}</style>
+<a class="donus" href="../">← Listeye dön</a>
+<style>
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;color:#FFF1F6;margin-bottom:12px}
+.bar{flex:1;height:12px;background:#56286B;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--yl));border-radius:9px;transition:width .3s}
+.stars{font:700 20px 'Fredoka';color:var(--yl);white-space:nowrap}
+.card{flex:1;background:var(--bg);border-radius:32px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.tag{font:600 16px 'Fredoka';color:#C2255C;margin:0}
+.card h2{margin:0;font-size:30px;line-height:1.15;color:#7A2D8C}
+.card p{margin:0}
+.big{font-size:22px;font-weight:800}
+.quote{background:var(--card);border-left:8px solid var(--pink);border-radius:20px;padding:16px 18px;font-weight:700}
+.quote small{display:block;font-weight:400;color:#6E4A78;margin-top:6px;font-size:15px}
+.art{align-self:center;width:min(100%,280px);height:auto}
+.ch{display:grid;gap:12px;margin-top:auto}
+.ch.two{grid-template-columns:1fr 1fr}
+.ch button{background:var(--card);box-shadow:0 6px 0 #F5C6D8;padding:14px 16px;font-size:22px;transition:transform .1s}
+.ch button:active{transform:translateY(3px)}
+.ch.two button{min-height:110px;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ch.two button span{font-size:40px;line-height:1}
+.ch button.ok{background:var(--ok);color:#fff;box-shadow:0 6px 0 #1A6E42}
+.ch button.no{background:var(--no);color:#fff;box-shadow:0 6px 0 #9E1F4E}
+.ch button:disabled{cursor:default}
+.ch button.dim{opacity:.45}
+.fb{border-radius:20px;padding:14px 16px;font-weight:800;animation:in .3s}
+.fb.ok{background:#D9F5E5;color:#14552F}.fb.no{background:#FFE0EA;color:#8E1440}
+.fb small{display:block;font-weight:700;margin-top:4px;color:var(--ink)}
+.nav{display:flex;gap:12px;margin-top:14px}
+.nav button{flex:1}
+#back{background:#56286B;color:#FFF1F6;flex:0 0 96px}
+#next{background:var(--yl)}
+#next:disabled{opacity:.4;cursor:default}
+.ar{font:700 38px/1.7 'Amiri',serif;direction:rtl;text-align:center;color:#7A2D8C;margin:0}
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flip{background:var(--lil);min-height:96px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:22px}
+.flip em{font:700 17px 'Nunito';font-style:normal;color:#C2255C;min-height:1.3em}
+.flip.open{background:var(--card);box-shadow:0 4px 0 #F5C6D8}
+.ctr{align-self:center;width:170px;height:170px;border-radius:50%;background:var(--pink);color:#fff;font-size:24px;box-shadow:0 10px 0 #B8164F;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ctr b{font-size:56px;line-height:1}
+.ctr:active{transform:translateY(5px);box-shadow:0 5px 0 #B8164F}
+.hearts{text-align:center;font:700 22px 'Fredoka';color:var(--pink);min-height:30px}
+.start{background:var(--pink);color:#fff;font-size:26px;min-height:64px;box-shadow:0 8px 0 #B8164F;margin-top:auto}
+.score{font:700 64px 'Fredoka';text-align:center;color:#7A2D8C;margin:0}
+.bigstars{text-align:center;font-size:48px;letter-spacing:6px;color:var(--yl);-webkit-text-stroke:1px #C9A400}
+</style>
+<div class="app">
+<div class="top"><div class="bar"><i id="pg"></i></div><span class="stars" id="st">★ 0</span></div>
+<main class="card" id="c"><h2>Yükleniyor…</h2></main>
+<div class="nav"><button id="back" aria-label="Geri">◀ Geri</button><button id="next">İleri ▶</button></div>
+</div>
+<script>
+{
+const ARROW='<svg class="art" viewBox="0 0 300 160" aria-hidden="true"><path d="M20 55h160V15l100 65-100 65v-40H20z" fill="#FF8FB1"/><circle cx="40" cy="20" r="8" fill="#FFD23F"/><circle cx="250" cy="150" r="6" fill="#C9A7F5"/><circle cx="110" cy="145" r="7" fill="#8EE0C8"/></svg>';
+const MILK='<svg class="art" viewBox="0 0 300 150" aria-hidden="true"><rect x="10" y="110" width="280" height="22" rx="10" fill="#C9A7F5"/><circle cx="50" cy="70" r="26" fill="#E4D2FB"/><text x="50" y="78" font-size="22" text-anchor="middle" fill="#3D1A4F" font-family="Fredoka">Sol</text><circle cx="150" cy="62" r="30" fill="#FFD23F"/><rect x="138" y="96" width="24" height="16" rx="4" fill="#FFFAFC"/><circle cx="250" cy="70" r="26" fill="#FF8FB1"/><text x="250" y="78" font-size="22" text-anchor="middle" fill="#3D1A4F" font-family="Fredoka">Sağ</text></svg>';
+const FIRE='<svg class="art" viewBox="0 0 260 200" aria-hidden="true"><path d="M130 10c30 40 60 60 60 110a60 60 0 0 1-120 0c0-30 20-45 25-70 10 20 20 25 35 30-5-25-5-45 0-70z" fill="#FF8FB1"/><path d="M130 80c18 22 32 34 32 62a32 32 0 0 1-64 0c0-18 14-30 32-62z" fill="#FFD23F"/><circle cx="40" cy="180" r="14" fill="#8EE0C8"/><circle cx="220" cy="176" r="16" fill="#C9A7F5"/></svg>';
+const MOON='<svg class="art" viewBox="0 0 280 150" aria-hidden="true"><rect x="10" y="100" width="260" height="34" rx="14" fill="#7A2D8C"/><rect x="20" y="84" width="66" height="26" rx="12" fill="#FFFAFC"/><circle cx="58" cy="76" r="22" fill="#F3C9A8"/><path d="M38 70c6-16 32-16 38 0" fill="#6B3A1E"/><rect x="78" y="84" width="182" height="30" rx="14" fill="#FFD23F"/><circle cx="230" cy="34" r="20" fill="#E4D2FB"/><circle cx="240" cy="26" r="18" fill="#FFF1F6"/><circle cx="160" cy="26" r="5" fill="#FF8FB1"/></svg>';
+const SS=[['Sağ','👉'],['Sol','👈']];
+const DY=[['Doğru','✔'],['Yanlış','✘']];
+const C=[
+{t:'intro'},
+{t:'info',tag:'Bir hadis öğreniyorum',h:'Peygamberimiz sağı severdi',b:'<div class="quote">“Peygamberimiz ayakkabısını giyerken, saçını tararken, temizlenirken ve bütün işlerinde sağdan başlamayı severdi.”<small>Hz. Âişe annemiz anlatıyor (Buhârî, Müslim)</small></div><p class="big">Hadi bakalım, sen de sağı ne kadar iyi biliyorsun? Her doğru cevap 1 yıldız!</p>'},
+{t:'q',tag:'Hangi elle?',h:'Yemek yerken hangi elimizi kullanırız?',o:SS,a:0,w:'Peygamberimiz küçük Ömer\'e şöyle demişti: “Yavrum! Besmele çek, sağ elinle ye ve önünden ye.”'},
+{t:'q',tag:'Hangi elle?',h:'Arkadaşına kalemini uzatıyorsun. Hangi elinle verirsin?',o:SS,a:0,w:'Bir şey verirken ve alırken sağ elimizi kullanırız.'},
+{t:'q',tag:'Hangi elle?',h:'Burnunu silerken hangi elini kullanırsın?',o:SS,a:1,w:'Temizlik işlerinde sol elimizi kullanırız.'},
+{t:'info',tag:'Giyinirken',h:'Önce sağ, sonra sol!',b:'<div class="flips" style="grid-template-columns:1fr 1fr"><div class="flip open" style="background:#FF8FB1">GİYERKEN<br>önce SAĞ</div><div class="flip open" style="background:#E4D2FB">ÇIKARIRKEN<br>önce SOL</div></div><p class="big">Ayakkabı, çorap, elbise, ceket… Hepsinde böyle!</p><p>Abdest alırken de önce sağ elimizi, sonra sağ ayağımızı yıkarız.</p>'},
+{t:'q',tag:'Giyinirken',h:'Ayakkabını giyiyorsun. Önce hangi ayağına?',o:SS,a:0,w:'Giyerken sağdan başlarız.'},
+{t:'q',tag:'Giyinirken',h:'Çorabını çıkarıyorsun. Önce hangisini?',o:SS,a:1,w:'Çıkarırken soldan başlarız.'},
+{t:'q',tag:'Hangi ayakla?',h:'Camiye girerken önce hangi ayağını atarsın?',o:SS,a:0,w:'Güzel ve temiz yerlere sağ ayakla gireriz.'},
+{t:'q',tag:'Hangi ayakla?',h:'Camiden çıkarken önce hangi ayağını atarsın?',o:SS,a:1,w:'Camiden sol ayakla çıkarız.'},
+{t:'q',tag:'Hangi ayakla?',h:'Evine girerken önce hangi ayağını atarsın?',o:SS,a:0,w:'Evimize sağ ayakla gireriz.'},
+{t:'q',tag:'Hangi ayakla?',h:'Tuvalete girerken önce hangi ayağını atarsın?',o:SS,a:1,w:'Tuvalete sol ayakla girer, sağ ayakla çıkarız.'},
+{t:'q',tag:'Bir süt hikâyesi',h:'Sütü kime verdi?',pre:MILK+'<p>Peygamberimize süt getirildi. Solunda en yakın dostu <b>Hz. Ebû Bekir</b>, sağında köyden gelmiş bir <b>misafir</b> oturuyordu. Peygamberimiz sütünü içti. Sıra kime gelecek?</p>',o:[['Hz. Ebû Bekir\'e'],['Sağdaki misafire']],a:1,w:'Peygamberimiz sütü sağındaki misafire verdi ve “Sağdakiler, sağdakiler!” buyurdu. (Buhârî) İkram ederken sağdan başlarız.'},
+{t:'info',tag:'İyi geceler!',h:'Uyurken sağ tarafımıza yatarız',b:MOON+'<div class="quote">“Yatağına gireceğin zaman namaz abdesti gibi abdest al, sonra sağ tarafına yat.”<small>Peygamberimiz (Buhârî, Müslim)</small></div>'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Misafire ikram ederken soldan başlarım.',o:DY,a:1,w:'İkram ederken sağdan başlarız.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Abdest alırken önce sağ elimi yıkarım.',o:DY,a:0,w:'Abdestte sağdan başlarız.'},
+{t:'q',tag:'Doğru mu, yanlış mı?',h:'Uyurken sol tarafıma yatmak Peygamberimizin tavsiyesidir.',o:DY,a:1,w:'Peygamberimiz sağ tarafa yatmayı tavsiye etti.'},
+{t:'zikir'},
+{t:'flip'},
+{t:'q',tag:'Bu sözü kim söyledi?',h:'Ateş ne yaptı?',pre:FIRE+'<p><b>Hz. İbrahim</b> putlara tapmadı. Onu büyük bir ateşe attılar. Ateşe atılırken şöyle dedi: <b>“Hasbünallâhu ve ni\'mel vekîl.”</b> (Buhârî) Sence sonra ne oldu?</p>',o:[['Onu yaktı'],['Serin ve esenlik oldu']],a:1,w:'Allah ateşe “Ey ateş! İbrahim\'e karşı serin ve esenlik ol!” buyurdu. (Enbiyâ, 69)'},
+{t:'q',tag:'Kim bilecek?',h:'“Hasbünallah” ne demektir?',o:[['Allah bize yeter'],['Allah en büyüktür'],['Allah\'a hamdolsun']],a:0,w:'Tamamı: “Allah bize yeter. O ne güzel vekildir.” (Âl-i İmrân, 173)'},
+{t:'q',tag:'Kim bilecek?',h:'Hiç çalışmadan sınavdan önce sadece “Hasbünallah” demek yeterli mi?',o:DY,a:1,w:'Önce elimizden geleni yaparız, sonra Allah\'a güveniriz. Buna tevekkül denir.'},
+{t:'q',tag:'Kim bilecek?',h:'Önce çalışıp sonra Allah\'a güvenmeye ne denir?',o:[['Tevekkül'],['Tesbih'],['Tekbir']],a:0,w:'Tevekkül: çalış, sonra Allah\'a güven.'},
+{t:'end'}
+];
+const NQ=C.filter(x=>x.t==='q').length;
+const $=s=>document.querySelector(s),card=$('#c');
+let i=0,st=0,done={},zc=0,opened={};
+function prog(){$('#pg').style.width=(i/(C.length-1)*100)+'%';$('#st').textContent='★ '+st;$('#back').disabled=i===0;$('#back').style.visibility=i===0?'hidden':'visible'}
+function render(){
+ const c=C[i];let h='',lock=false;
+ if(c.t==='intro')h=`${ARROW}<p class="tag">Kur'an Kursu</p><h2 style="font-size:40px">Sağdan Başlayalım!</h2><p class="big">Peygamberimizin sevdiği bir alışkanlığı öğren, soruları bil, yıldızları topla! Sonunda bugünün zikri seni bekliyor.</p><button class="start" id="go">Başla!</button>`;
+ else if(c.t==='info')h=`<p class="tag">${c.tag}</p><h2>${c.h}</h2>${c.b}`;
+ else if(c.t==='q'){
+  const two=c.o.length===2&&c.o[0][1];
+  h=`<p class="tag">${c.tag}</p><h2>${c.h}</h2>${c.pre||''}<div class="ch ${two?'two':''}">${c.o.map((o,k)=>`<button data-k="${k}">${o[1]?`<span>${o[1]}</span>`:''}${o[0]}</button>`).join('')}</div><div id="fb"></div>`;
+  lock=!(i in done);
+ }
+ else if(c.t==='zikir')h=`<p class="tag">Günün zikri</p><p class="ar" lang="ar">حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ</p><h2 style="text-align:center">Hasbünallâhu ve ni'mel vekîl</h2><p class="big" style="text-align:center">“Allah bize yeter. O ne güzel vekildir.”</p><p style="text-align:center">Her söyleyişte düğmeye dokun. 3 kez söyle!</p><button class="ctr" id="ctr"><b id="zn">${zc}</b>/ 3</button><div class="hearts" id="hr">${'♥ '.repeat(Math.min(zc,3))}${zc>=3?' Maşallah!':''}</div>`;
+ else if(c.t==='flip'){const W=[['Hasbü-nâ','bize yeter'],['Allâhu','Allah'],["ve ni'me",'ve ne güzel'],['el-vekîl','vekildir']];
+  h=`<p class="tag">Kelime kelime</p><h2>Kartlara dokun, anlamını gör!</h2><div class="flips">${W.map((w,k)=>`<button class="flip ${opened[k]?'open':''}" data-k="${k}">${w[0]}<em>${opened[k]?w[1]:'?'}</em></button>`).join('')}</div><div class="quote"><b>Vekil</b> ne demek? Bir işini güvendiğin birine bırakırsan o senin vekilin olur. Biz işlerimizi en güzel koruyan Allah'a emanet ederiz.</div>`;}
+ else if(c.t==='end'){const r=st/NQ,n=r>=.9?3:r>=.6?2:1;
+  h=`<p class="tag">Bitti!</p><h2 style="text-align:center">${n===3?'Maşallah, harikasın!':n===2?'Aferin, çok iyi!':'Güzel bir başlangıç!'}</h2><div class="bigstars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><p class="score">${st} / ${NQ}</p><p class="big" style="text-align:center">Bu akşam yatarken sağ tarafına yat ve “Hasbünallâhu ve ni'mel vekîl” de!</p><button class="start" id="again">Baştan oyna</button>`;}
+ card.innerHTML=h;card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ $('#next').disabled=lock;$('#next').style.visibility=(i===0||i===C.length-1)?'hidden':'visible';
+ prog();
+ if(c.t==='q'){if(i in done)show(c,done[i],false);else card.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>pick(c,+b.dataset.k))}
+ const go=$('#go');if(go)go.onclick=()=>{i++;render()};
+ const ag=$('#again');if(ag)ag.onclick=()=>{i=0;st=0;done={};zc=0;opened={};render()};
+ const ct=$('#ctr');if(ct)ct.onclick=()=>{zc++;$('#zn').textContent=zc;$('#hr').textContent='♥ '.repeat(Math.min(zc,3))+(zc>=3?' Maşallah!':'')};
+ card.querySelectorAll('.flip[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;opened[k]=1;b.classList.add('open');b.querySelector('em').textContent=['bize yeter','Allah','ve ne güzel','vekildir'][k]});
+}
+function pick(c,k){done[i]=k;if(k===c.a)st++;show(c,k,true);$('#next').disabled=false;prog()}
+function show(c,k,fresh){
+ card.querySelectorAll('.ch button').forEach((b,j)=>{b.disabled=true;if(j===c.a)b.classList.add('ok');else if(j===k)b.classList.add('no');else b.classList.add('dim')});
+ const ok=k===c.a;$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?['Aferin, bildin! ★','Süpersin! ★','Maşallah, doğru! ★'][i%3]:'Olmadı! Doğrusu: '+c.o[c.a][0]}<small>${c.w}</small></div>`;
+ if(fresh)$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('#next').onclick=()=>{if(!$('#next').disabled&&i<C.length-1){i++;render();scrollTo(0,0)}};
+$('#back').onclick=()=>{if(i>0){i--;render();scrollTo(0,0)}};
+let sx=null;card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+card.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(d<-70)$('#next').click();else if(d>70)$('#back').click()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#back').click()});
+render();
+}
+</script>
+</body>
+</html>
