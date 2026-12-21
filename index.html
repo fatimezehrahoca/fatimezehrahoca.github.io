@@ -2,10 +2,14 @@
 body{display:grid;place-items:center;padding:24px}
 .sig{position:fixed;top:6px;left:10px;font-size:13px;font-style:italic;color:#b5ab9a}
 .b{display:flex;flex-direction:column;gap:22px;width:min(460px,100%)}
-.b a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:130px;padding:20px;border-radius:24px;text-decoration:none;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.15;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.b a{font-size:clamp(20px,6vw,32px)!important;display:flex;align-items:center;justify-content:center;text-align:center;min-height:130px;padding:20px;border-radius:24px;text-decoration:none;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.15;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .b a:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .b a:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
 .k{background:#0f6b5c;color:#fff}
+body{background:#fdf6ea url(zemin.webp) center/cover no-repeat}
+@media (max-aspect-ratio:5/4){body{background:url(zemin-sol.webp) left top/var(--s) auto repeat-y,url(zemin-sag.webp) right top/var(--s) auto repeat-y,#fdf6ea;padding:24px calc(var(--s) + 10px)}}
+:root{--s:clamp(54px,16vw,150px)}
+.sig{background:rgba(253,246,234,.85);padding:0 6px;border-radius:6px;color:#9a8f7c}
 .c{background:linear-gradient(135deg,#ff4fa3,#9b5de5 55%,#1fd1c1);color:#fff}
 </style></head><body><div class="sig">F.Z. Gürçay</div>
 <div class="b"><a class="k" href="kadinlar/">KADINLAR SINIFI</a><a class="c" href="cocuklar/">7-14 YAŞ SINIFI</a></div></body></html>
