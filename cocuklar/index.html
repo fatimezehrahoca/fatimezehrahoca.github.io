@@ -12,6 +12,12 @@ h1{margin:8px 0 18px;font-size:30px;line-height:1.1;font-weight:800;color:#3c1a7
 .c3{background:#0f6b5c;color:#fff}
 .c2{background:#d6336c;color:#fff;padding:16px 6px;font-size:clamp(16px,4.8vw,19px)}
 .c:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
+:root{--s:clamp(54px,16vw,150px)}
+body{background:#fdf6ea url(../zemin.webp) center/cover no-repeat fixed;min-height:100vh}
+main{max-width:min(720px,40vw)}
+@media (min-aspect-ratio:5/4){.c2{font-size:16px}}
+@media (max-aspect-ratio:5/4){body{background:url(../zemin-sol.webp) left top/var(--s) auto repeat-y,url(../zemin-sag.webp) right top/var(--s) auto repeat-y,#fdf6ea}main{max-width:720px;padding-left:calc(var(--s) + 8px);padding-right:calc(var(--s) + 8px)}}
+.sig{background:rgba(253,246,234,.85);padding:0 6px;border-radius:6px}
 </style></head><body><main>
 <span class="sig">F.Z. Gürçay</span>
 <a class="back" href="../">← Sınıf seç</a>
