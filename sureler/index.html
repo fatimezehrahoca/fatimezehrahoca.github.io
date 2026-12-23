@@ -15,6 +15,11 @@ h1{margin:8px 0 18px;font-size:30px;line-height:1.1;font-weight:800;color:#3c1a7
 .b{display:flex;align-items:center;justify-content:center;min-height:76px;padding:14px 18px;border-radius:22px;color:#fff;text-decoration:none;font-weight:800;font-size:22px;line-height:1.2;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .b:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .b:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
+:root{--s:clamp(54px,16vw,150px)}
+body{background:#fdf6ea url(../cocuk-zemin.webp) center/cover no-repeat fixed;min-height:100vh}
+main{max-width:min(720px,40vw)}
+@media (max-aspect-ratio:5/4){body{background:url(../cocuk-zemin-sol.webp) left top/var(--s) auto repeat-y,url(../cocuk-zemin-sag.webp) right top/var(--s) auto repeat-y,#fdf6ea}main{max-width:720px;padding-left:calc(var(--s) + 8px);padding-right:calc(var(--s) + 8px)}}
+.sig{background:rgba(253,246,234,.85);padding:0 6px;border-radius:6px}
 </style></head><body><main>
 <span class="sig">F.Z. Gürçay</span>
 <a class="back" href="../cocuklar/">← 7-14 Yaş Sınıfı</a>
