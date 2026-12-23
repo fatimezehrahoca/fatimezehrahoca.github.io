@@ -19,11 +19,29 @@ body{background:#fdf6ea url(../zemin.webp) center/cover no-repeat fixed;min-heig
 main{max-width:min(720px,40vw)}
 @media (max-aspect-ratio:5/4){body{background:url(../zemin-sol.webp) left top/var(--s) auto repeat-y,url(../zemin-sag.webp) right top/var(--s) auto repeat-y,#fdf6ea}main{max-width:720px;padding-left:calc(var(--s) + 8px);padding-right:calc(var(--s) + 8px)}}
 .sig{background:rgba(253,246,234,.85);padding:0 6px;border-radius:6px}
+.vk{display:block;width:100%;max-width:460px;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px rgba(60,26,115,.35);transition:transform .15s}
+.vk img{display:block;width:100%;height:auto}
+.vk:hover{transform:scale(1.02)}.vk:active{transform:scale(.98)}
+.vk:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
+#izle{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;background:#f3eee4}
+#izle.acik{display:flex}
+#izle button{flex:none;height:52px;padding:0 16px;border:0;background:#6d4aa8;color:#fff;font:800 18px Nunito,system-ui,sans-serif;text-align:left;cursor:pointer}
+#izle button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+#izle video{flex:1;min-height:0;width:100%;background:#f3eee4}
 </style></head><body><main>
 <span class="sig">F.Z. Gürçay</span>
 <a class="back" href="../">← Kadınlar Sınıfı</a>
 <h1>İlmihal</h1>
 <div class="l">
-<a class="b" style="background:#6d4aa8" href="namazin-farzlari/">Namazın Farzları</a>
+<a class="vk" href="namazin-farzlari/" data-video="namazin-farzlari/video.mp4" data-ad="Namazın Farzları"><img src="namazin-farzlari/kart.webp" width="1280" height="720" alt="Namazın Farzları – videoyu izle"></a>
 </div>
-</main></body></html>
+</main><div id="izle" role="dialog" aria-modal="true"><button type="button">← Kapat</button><video controls playsinline></video></div>
+<script>
+(function(){var k=document.getElementById('izle'),v=k.querySelector('video'),son;
+function kapat(){if(!k.classList.contains('acik'))return;v.pause();v.removeAttribute('src');v.load();k.classList.remove('acik');document.body.style.overflow='';if(son)son.focus()}
+document.querySelectorAll('.vk').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();son=a;k.setAttribute('aria-label',a.dataset.ad);k.classList.add('acik');document.body.style.overflow='hidden';v.src=a.dataset.video;var p=v.play();if(p)p.catch(function(){});history.pushState({izle:1},'');v.focus()})});
+k.querySelector('button').onclick=function(){history.back()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.fullscreenElement&&k.classList.contains('acik'))history.back()});
+window.addEventListener('popstate',kapat)})();
+</script>
+</body></html>
