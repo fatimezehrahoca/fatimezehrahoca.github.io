@@ -34,12 +34,13 @@ main{max-width:min(720px,40vw)}
 <h1>İlmihal</h1>
 <div class="l">
 <a class="vk" href="namazin-farzlari/" data-video="namazin-farzlari/video.mp4" data-ad="Namazın Farzları"><img src="namazin-farzlari/kart.webp" width="1280" height="720" alt="Namazın Farzları – videoyu izle"></a>
+<a class="vk" href="temizlik-abdest-gusul/"><img src="temizlik-abdest-gusul/kart.webp" width="1280" height="720" alt="Temizlik, Abdest ve Gusül – slaytları aç"></a>
 </div>
 </main><div id="izle" role="dialog" aria-modal="true"><button type="button">← Kapat</button><video controls playsinline></video></div>
 <script>
 (function(){var k=document.getElementById('izle'),v=k.querySelector('video'),son;
 function kapat(){if(!k.classList.contains('acik'))return;v.pause();v.removeAttribute('src');v.load();k.classList.remove('acik');document.body.style.overflow='';if(son)son.focus()}
-document.querySelectorAll('.vk').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();son=a;k.setAttribute('aria-label',a.dataset.ad);k.classList.add('acik');document.body.style.overflow='hidden';v.src=a.dataset.video;var p=v.play();if(p)p.catch(function(){});history.pushState({izle:1},'');v.focus()})});
+document.querySelectorAll('.vk[data-video]').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();son=a;k.setAttribute('aria-label',a.dataset.ad);k.classList.add('acik');document.body.style.overflow='hidden';v.src=a.dataset.video;var p=v.play();if(p)p.catch(function(){});history.pushState({izle:1},'');v.focus()})});
 k.querySelector('button').onclick=function(){history.back()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.fullscreenElement&&k.classList.contains('acik'))history.back()});
 window.addEventListener('popstate',kapat)})();
