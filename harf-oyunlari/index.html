@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eliften ze'ye oyunlar</title>
+<meta name="description" content="Tahtada oynanan beş Arapça harf ve hareke oyunu.">
+<meta property="og:title" content="Eliften ze'ye oyunlar">
+<meta property="og:description" content="Tahtada oynanan beş Arapça harf ve hareke oyunu.">
+<meta property="og:url" content="https://fatimezehrahoca.github.io/harf-oyunlari/">
+<style>
+@font-face{font-family:'Scheherazade New';font-weight:700;font-display:swap;src:url(../harf-yarisi/arapca.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(../harf-yarisi/yazi-500-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(../harf-yarisi/yazi-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../harf-yarisi/yazi-700-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../harf-yarisi/yazi-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../harf-yarisi/yazi-800-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../harf-yarisi/yazi-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+:root{color-scheme:light;--ink:#35155f;--pur:#5b2a9d;--yel:#ffd94f;--pink:#ff86bd;--w:#fffaff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#d8c5ff;color:var(--ink);font:500 20px/1.4 'Baloo 2',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}.ar{font-family:'Scheherazade New','Amiri',serif;font-weight:700;direction:rtl}
+button{font:700 19px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--w);border:0;border-radius:18px;min-height:48px;padding:8px 18px;cursor:pointer}
+button.ar{font-family:'Scheherazade New','Amiri',serif}
+button:focus-visible{outline:4px solid var(--pur);outline-offset:3px}
+header{background:var(--pink);padding:12px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+main{max-width:1160px;margin:auto;padding:20px max(16px,3vw) 40px}[hidden]{display:none!important}#geri{color:var(--ink);font-weight:700;min-height:48px;display:inline-flex;align-items:center;padding:0 10px}
+.no{animation:sh .3s;background:var(--pink)!important}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><h1 id="ad">Eliften ze'ye oyunlar</h1><div class="row"><a id="geri" href="../cocuklar/">← Kartlara dön</a><button id="ev" hidden>Bütün oyunlar</button><button id="ses">Ses: açık</button></div></header>
+<style>
+#liste{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+#liste button{grid-column:span 2;border-radius:28px;padding:18px;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
+#liste button:nth-child(n+4){grid-column:span 3;min-height:240px}
+#liste .ar{font-size:70px;line-height:1.4;padding-bottom:16px}#liste b{font-size:27px;line-height:1.1}#liste span:last-child{font-weight:500;font-size:18px}
+#gor{font-size:clamp(20px,2.4vw,26px);font-weight:700;text-align:center;margin-bottom:14px}
+#msg{min-height:36px;font-size:25px;font-weight:800;text-align:center;margin:8px 0}
+#yeni{background:var(--yel);min-height:64px;font-size:26px;padding:8px 40px}
+.kart{background:var(--w);border-radius:28px;padding:10px 20px;text-align:center;margin:0 auto 16px;max-width:560px}
+.dev{font-size:clamp(84px,9.5vw,108px);line-height:1.6;padding-bottom:22px}
+.esle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;direction:rtl}
+.esle button{height:clamp(96px,17vh,140px);font-size:62px;line-height:1.3;padding:0 0 14px}
+.sec{background:var(--yel)!important}.bit{background:#bfa0f2!important}.tek{outline:6px solid #e0357f;border-radius:50%!important}
+.uc{display:grid;gap:12px;max-width:620px;margin:auto}
+.uc button{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;direction:rtl;font-size:52px;line-height:1.22;overflow:hidden}.uc span{padding:0 0 18px}
+.uc span+span{border-right:3px solid #d8c5ff}
+.yu{display:flex;gap:16px;justify-content:center;direction:rtl;margin-bottom:12px}
+.yu i{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background:#fff}.yu .sira{border-color:#e0357f;border-width:7px}
+.boya button{border-radius:24px;width:190px;padding:6px 14px 10px;font-size:24px}.boya svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.av{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;direction:rtl}
+.av button{aspect-ratio:1;padding:0 0 14px;font-size:clamp(40px,5vw,60px);line-height:1;border-radius:18px;min-height:0}
+.iki{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;max-width:960px;margin:auto}
+.ara i{font-style:normal;font-size:46px;line-height:56px;border-radius:20px}
+.cumle{max-width:960px;padding-block:34px}.cumle .dev{font-size:clamp(64px,12vw,150px);word-spacing:.18em}
+.okunus{min-height:64px}.okunus button{min-height:60px;font-size:24px;padding:8px 32px;background:var(--pur);color:#fff}.okunus p{font-size:44px;font-weight:800;line-height:1.2}
+.tekh{position:relative;gap:28px;padding:0 20px}.tekh b{font-size:32px}.tekh .ar{font-size:92px;line-height:1.2;padding-bottom:24px}.tekh>span{position:absolute;right:20px;top:12px;font-weight:700}
+.sev{margin-bottom:12px}.sev [aria-pressed=true]{background:var(--pur);color:#fff}
+.cev button{font-size:32px;min-width:190px;min-height:84px}
+@media(max-width:700px){#liste button,#liste button:nth-child(n+4){grid-column:span 6;min-height:0}#liste .ar{font-size:54px}.esle{grid-template-columns:repeat(4,minmax(0,1fr))}.esle button{height:84px;font-size:48px}.iki{grid-template-columns:minmax(0,1fr);gap:0}.iki .kart{order:-1}.boya button{width:auto;flex:1 1 40%}.cev button{min-width:0;flex:1 1 40%;font-size:26px}}
+</style>
+<main>
+<div id="liste">
+<button data-g="es"><span class="ar">ب بـ</span><b>Eşini bul</b><span>Aynı harfin iki yazılışını bul</span></button>
+<button data-g="yer"><span class="ar">جـ ـجـ ـج</span><b>Başta, ortada, sonda</b><span>28 harf, 5 aşama</span></button>
+<button data-g="boya"><span class="ar">بَ بِ بُ</span><b>Hareke boyama</b><span>Harekeye bak, yuvarlağı boya</span></button>
+<button data-g="av"><span class="ar">ح ج ر</span><b>Kelime avı</b><span>Kelimenin harflerini sırayla bul</span></button>
+<button data-g="oku"><span class="ar">دَدَ</span><b>Türkçe oku</b><span>Arap harfleriyle yazılmış Türkçe kelimeyi çöz</span></button>
+</div>
+<section id="oyun" hidden><p id="gor"></p><div id="alan"></div><p id="msg" aria-live="polite"></p><div class="row"><button id="yeni">Yenisi gelsin</button></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0],mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const AD={ا:'Elif',ب:'Be',ت:'Te',ث:'Se (peltek)',ج:'Cim',ح:'Ha',خ:'Ha (hırlak)',د:'Del',ذ:'Zel (peltek)',ر:'Ra',ز:'Ze',س:'Sin',ش:'Şin',ص:'Sad',ض:'Dad',ط:'Ta',ظ:'Za (peltek)',ع:'Ayn',غ:'Ğayın',ف:'Fe',ق:'Gaf',ك:'Kef',ل:'Lem',م:'Mim',ن:'Nün',و:'Vev',ه:'He',ي:'Ye'};
+const HEP=Object.keys(AD),H=HEP.slice(0,11),ayri=c=>'ادذرزو'.includes(c);
+// Başta, ortada, sonda: 7'şer harflik 4 aşama, 5. aşama bütün harfler
+const ASAMA=[0,1,2,3].map(i=>HEP.slice(i*7,i*7+7)).concat([HEP]),BENZER=['بتثني','جحخ','دذ','رزو','سش','صض','طظ','عغ','فق','كل','مه'];
+let as=0,kalan=null,sorulan=null;
+const hal=c=>ayri(c)?[c,'ـ'+c,'ـ'+c]:[c+'ـ','ـ'+c+'ـ','ـ'+c];
+// Ses
+let ac,mute=false,g=null;
+const ton=(f,t,l)=>{if(mute)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),a=ac.currentTime+t;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.25,a);v.gain.exponentialRampToValueAtTime(.001,a+l);o.connect(v).connect(ac.destination);o.start(a);o.stop(a+l)}catch(e){}};
+const iyi=()=>ton(784,0,.3),bitti=()=>[523,659,784,1047].forEach((f,i)=>ton(f,i*.1,.45));
+const msg=t=>$('msg').textContent=t;
+const yanlis=b=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);ton(196,0,.25)};
+const son={};const yeniden=(k,a,f=x=>x)=>{let x;do x=pick(a);while(a.length>1&&f(x)===son[k]);son[k]=f(x);return x};
+
+const O={
+es:{ad:'Eşini bul',gor:'Aynı harfin iki yazılışına sırayla dokun. En sonda eşi olmayan iki harf kalacak.',kur(){
+ const h=mix(H),cift=h.slice(0,5),tek=h.slice(5,7);let ilk=null,kalan=5;
+ $('alan').innerHTML='<div class="esle">'+mix([...cift.flatMap(c=>[[c,c],[c,ayri(c)?'ـ'+c:pick(hal(c))]]),...tek.map(c=>[c,c])]).map(([c,y])=>`<button class="ar" data-c="${c}">${y}</button>`).join('')+'</div>';
+ $('alan').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.matches('.bit,.tek')||!kalan)return;
+  if(ilk===b){b.classList.remove('sec');ilk=null;return}
+  if(!ilk){ilk=b;b.classList.add('sec');msg('Şimdi eşine dokun.');return}
+  if(ilk.dataset.c===b.dataset.c){for(const x of[ilk,b]){x.classList.remove('sec');x.classList.add('bit')}iyi();msg('Doğru! '+AD[b.dataset.c]);
+   if(!--kalan){bitti();$('alan').querySelectorAll('button:not(.bit)').forEach(x=>x.classList.add('tek'));msg('Hepsini buldunuz! Eşi olmayanlar: '+tek.map(c=>AD[c]).join(' ve '))}}
+  else{yanlis(b);ilk.classList.remove('sec');msg('Bunlar farklı harfler. Noktalarına bak!')}ilk=null})}},
+yer:{ad:'Başta, ortada, sonda',gor:'Harfin üç hali hangi satırda? Sağdan sola: başta, ortada, sonda.',kur(){
+ if(kalan&&!kalan.length&&!sorulan){as=(as+1)%5;kalan=null}
+ if(!kalan)kalan=mix(ASAMA[as]);else if(sorulan)kalan.unshift(sorulan);
+ const c=sorulan=kalan.pop(),A=ASAMA[as],top=A.length,sira=top-kalan.length;
+ const b=mix([...(BENZER.find(x=>x.includes(c))||'')].filter(x=>x!==c&&A.includes(x))),y=[...b,...mix(A.filter(x=>x!==c&&!b.includes(x)))].slice(0,2),s=mix([c,...y]);
+ $('yeni').textContent='Sıradaki harf';
+ $('alan').innerHTML=`<div class="row sev">${ASAMA.map((_,i)=>`<button data-a="${i}" aria-pressed="${i===as}">${i<4?i+1+'. aşama':'5. Hepsi karışık'}</button>`).join('')}</div><div class="kart row tekh"><b>${AD[c]}</b><div class="ar">${c}</div><span>${sira} / ${top}</span></div><div class="uc">${s.map(x=>`<button class="ar" data-c="${x}">${hal(x).map(z=>`<span>${z}</span>`).join('')}</button>`).join('')}</div>`;
+ $('alan').querySelectorAll('.sev button').forEach(b=>b.onclick=()=>{as=+b.dataset.a;kalan=sorulan=null;msg('');O.yer.kur()});
+ $('alan').querySelectorAll('.uc button').forEach(b=>b.onclick=()=>{if(!sorulan)return;
+  if(b.dataset.c!==c){yanlis(b);msg('Bu '+AD[b.dataset.c]+'. Bir daha bak!');return}
+  b.classList.add('sec');sorulan=null;
+  if(kalan.length){iyi();msg('Doğru! '+(ayri(c)?AD[c]+' kendinden sonraki harfe bağlanmaz.':'Üçü de '+AD[c]+'.'))}
+  else{bitti();msg(as<4?`Aferin! ${as+1}. aşama bitti.`:'Aferin! Bütün harfleri bitirdiniz.');$('yeni').textContent=as<3?`${as+2}. aşamaya geç`:as===3?'5. aşamaya geç: hepsi karışık':'Baştan başla'}})}},
+boya:{ad:'Hareke boyama',gor:'Sağdan başla. Harfin harekesi hangisiyse o renge dokun. Bitince kelimeyi oku.',kur(){
+ const w=yeniden('boya',BOYA,x=>x[0]),t=w[0].match(/[\u0621-\u064A][\u064B-\u0652]/g);let i=0;
+ $('alan').innerHTML=`<div class="kart"><div class="ar dev" >${w[0]}</div></div><div class="yu">${t.map(()=>'<i></i>').join('')}</div><div class="row boya">${R.map(r=>`<button data-h="${r[0]}" style="background:${r[2]}">${CIZ(r[3])}${r[1]}</button>`).join('')}</div>`;
+ const d=$('alan').querySelectorAll('i');d[0].className='sira';
+ $('alan').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(i>=t.length)return;
+  if(t[i][1]===b.dataset.h){d[i].style.background=R.find(r=>r[0]===b.dataset.h)[2];d[i].className='';i++;
+   if(i<t.length){d[i].className='sira';iyi();msg('Doğru! Sıradaki harf.')}else{bitti();msg('Haydi oku!');const o=document.createElement('button');o.textContent='Okunuşunu göster';o.style.background='var(--yel)';o.onclick=()=>msg(w[1]);$('msg').append(' ',o)}}
+  else{yanlis(b);msg('Sağdan '+(i+1)+'. harfin harekesine bir daha bak!')}})}},
+av:{ad:'Kelime avı',gor:'Kelimenin harflerini sağdan başlayarak sırayla bul. Pembe çerçeveli harfe dokun.',kur(){
+ const w=yeniden('av',AV,x=>x[0]),k=[...w[0]],baska=H.filter(c=>!k.includes(c)),h=[...Array(16)].map(()=>pick(baska)),r=(Math.random()*4|0)*4+(Math.random()*2|0);
+ k.forEach((c,i)=>h[r+i]=c);let i=0;
+ $('alan').innerHTML=`<div class="iki"><div class="av">${h.map(c=>`<button class="ar">${c}</button>`).join('')}</div><div class="kart" style="width:100%"><div class="ar dev">${w[1]}</div><div class="yu ara ar">${k.map(c=>`<i>${c}</i>`).join('')}</div></div></div>`;
+ const d=$('alan').querySelectorAll('.ara i'),b=[...$('alan').querySelectorAll('.av button')];d[0].className='sira';
+ b.forEach((x,n)=>x.onclick=()=>{if(i>=k.length||x.matches('.bit'))return;
+  if(h[n]===k[i]){x.classList.add('bit');d[i].className='bit';i++;if(i<k.length){d[i].className='sira';iyi();msg('Buldun! Şimdi yanındaki harf.')}else{bitti();msg('Kelimeyi buldunuz! Haydi okuyun.')}}
+  else{yanlis(x);msg('Bu '+AD[h[n]]+'. Pembe çerçeveli harfi ara.')}})}},
+oku:{ad:'Türkçe oku',gor:'Bu kelime aslında Türkçe! Harfleri harekesiyle oku, hangi kelime olduğunu bul.',kur(){
+ $('gor').textContent=sev===2?'Cümleyi sağdan başlayarak sesli oku.':O.oku.gor;
+ if(!deste[sev].length)deste[sev]=mix(sev===2?CUM:TR[sev]);
+ const dugme='<div class="row sev"><button data-s="0">Kolay</button><button data-s="1">Cezimli</button><button data-s="2">İki kelimelik cümle</button></div>';
+ const sevKur=()=>$('alan').querySelectorAll('.sev button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.s===sev);b.onclick=()=>{sev=+b.dataset.s;msg('');O.oku.kur()}});
+ if(sev===2){const[c,o]=deste[2].pop().split('|');$('alan').innerHTML=`${dugme}<div class="kart cumle"><div class="ar dev">${c}</div></div><div class="row okunus"><button id="tr">Türkçesini göster</button></div>`;sevKur();
+  $('tr').onclick=()=>{const p=document.createElement('p');p.textContent=o;$('tr').replaceWith(p);iyi()};return}
+ const w=deste[sev].pop(),s=mix([w,...mix(TR[sev].filter(x=>x!==w)).slice(0,2)]);
+ $('alan').innerHTML=`${dugme}<div class="kart"><div class="ar dev">${w[0]}</div></div><div class="row cev">${s.map(x=>`<button data-c="${x[1]}">${x[1]}</button>`).join('')}</div>`;
+ sevKur();
+ $('alan').querySelectorAll('.cev button').forEach(b=>b.onclick=()=>{if($('alan').querySelector('.sec'))return;if(b.dataset.c===w[1]){b.classList.add('sec');bitti();msg('Aferin, doğru okudun!')}else{yanlis(b);msg('Tek tek oku: sağdaki harften başla.')}})}}
+};
+// hareke, ad, renk (çalışma kâğıdındaki renkler)
+const R=[['\u064E','Üstün','#ffd94f','M52 32L88 14'],['\u0650','Esre','#5fc27a','M52 86L88 68'],['\u064F','Ötre','#6db8ff','M79 21a8 8 0 1 0-8 8h8V21M79 26Q78 38 58 38'],['\u0652','Cezim','#ff7468','M70 12a11 11 0 1 0 .1 0']];
+// uzun orta çizgi = harfin yeri; işaret üstünde ya da altında
+const CIZ=d=>`<svg viewBox="0 0 140 100" aria-hidden="true"><path d="M8 50H132" stroke-width="9"/><path d="${d}" stroke-width="7"/></svg>`;
+const BOYA=`خَرَجَ|harace
+اَخَذَ|ehaze
+بَحَثَ|behase
+ثَبَتَ|sebete
+بَرَزَ|beraze
+رَجَبُ|racebü
+خَبَرُ|haberu
+حَجَرُ|haceru
+جَزَرُ|cezeru
+خَرَزُ|harazü
+زَبَدُ|zebedü
+دُرَرُ|düraru
+تَجِدُ|tecidü
+اَجِدُ|ecidü
+حَذِرَ|hazira
+بَحْرُ|behru
+بَدْرُ|bedru
+بَرْدُ|berdü
+اَجْرُ|ecru
+خُبْزُ|hubzü
+بُرْجُ|bürcü`.split('\n').map(s=>s.split('|'));
+const AV=[['حجر','حَجَرُ'],['خبز','خُبْزُ'],['بحر','بَحْرُ'],['جزر','جَزَرُ'],['بدر','بَدْرُ'],['تجد','تَجِدُ'],['اخذ','اَخَذَ'],['خرج','خَرَجَ'],['بحث','بَحَثَ'],['زبد','زَبَدُ'],['حذر','حَذِرَ'],['خبر','خَبَرُ'],['برج','بُرْجُ'],['رجب','رَجَبُ']];
+const TR=[`دَدَ dede,اَبَ ebe,بَبَ bebe,اُتُ ütü,جُجَ cüce,جِجِ cici,دِزِ dizi,بِزَ bize,بِزِ bizi,دَدِ dedi,اِرِ iri,خَتِجَ Hatice,دِزَ dize,ثِزَ size,ثِزِ sizi,ثُتُ sütü,ثُثُ süsü,اَجَ Ece,دَرِ deri,ثَرِ seri,بَرِ beri,دِرِ diri,بِرِ biri,تَرِ teri,ثَرَ sera,خَدِ hadi,اَبَدِ ebedi,اَدَبِ edebi,بَزِ bezi,اِزِ izi,اُزَرِ üzeri,بَجَرِ beceri,ثَثِ sesi,دَدَثِ dedesi,اُتُثُ ütüsü,دِزِثِ dizisi,خَبَرِ haberi`,`بَزْ bez,دِزْ diz,اِزْ iz,بِزْ biz,ثِزْ siz,تَزْ tez,تَرْ ter,بِرْ bir,ثُتْ süt,ثُثْ süs,ثَثْ ses,اَتْ et,دُزْ düz,خَبَرْ haber,بَتَرْ beter,بِبَرْ biber,بَرْبَرْ berber,حَدِثْ hadis,اِدْرِثْ İdris,دِزْدِ dizdi,بِزْدَ bizde,ثِزْدَ sizde,تَرْزِ terzi,ثَبْزَ sebze,اُزْدُ üzdü,ثُزْدُ süzdü,اَزْدِ ezdi,ثَزْدِ sezdi,تَثْتِ testi,بَثْتَ beste,دَثْتَ deste,اُثْتُ üstü,ثُرْدُ sürdü,ثَرْدِ serdi`].map(t=>t.split(',').map(x=>x.split(' ')));
+// iki kelimelik cümleler, eliften ye'ye bütün harfler; okunuş yalnızca düğmeye basınca çıkar
+const CUM=`كَدِ يَدِ|kedi yedi
+دَدَ دَدِ|dede dedi
+بَبَ اُشُدُ|bebe üşüdü
+بَبَ بُيُدُ|bebe büyüdü
+قُظُ صُصَضِ|guzu susadı
+ضَضِ طَرَضِ|dadı taradı
+عَلِ عَرَضِ|Ali aradı
+نِنَ اُتُلَدِ|nine ütüledi
+وَلِ نَشَلِ|Veli neşeli
+خَتِجَ زَكِ|Hatice zeki
+اَمِنَ اِيِ|Emine iyi
+صُ عِصِضِ|su ısıdı
+قُظُ قَرَ|guzu gara
+شَرِفَ دَنَدِ|Şerife denedi
+حَلِمَ اَلَدِ|Halime eledi
+كَدِ قُطُضَ|kedi gutuda
+قُطُ صُضَ|gutu suda
+ظَرِفَ يَدِ|Zarife yedi
+غَلِبَ طَرَضِ|Ğalibe taradı
+صَفِيَ اُشُدُ|Safiye üşüdü
+رَبِعَ صُصَضِ|Rabia susadı
+هَدِيَ يَنِ|hediye yeni
+جَمِلَ نَشَلِ|Cemile neşeli
+دَدَ اِيِ|dede iyi
+بِزِ عَرَضِ|bizi aradı
+سِزِ عَرَضِ|sizi aradı
+فِلِ عَرَضِ|fili aradı
+زَلِحَ زَكِ|Zeliha zeki
+سَنِ عَرَضِ|seni aradı
+دِزِ يَنِ|dizi yeni
+جُجَ اُشُدُ|cüce üşüdü
+ذَكِيَ دَنَدِ|Zekiye denedi
+ثَنِيَ اِيِ|Seniye iyi
+بِرِ يَدِ|biri yedi
+عَدِلَ اُتُلَدِ|Adile ütüledi
+كِمِ عَرَضِ؟|kimi aradı?
+كَدِ زَكِ|kedi zeki
+اُتُ يَنِ|ütü yeni
+خَلِدَ بُيُدُ|Halide büyüdü
+قُطُ يَنِ|gutu yeni
+حَبِبَ عَرَضِ|Habibe aradı
+وَلِ يَدِ|Veli yedi
+بَنِ عَرَضِ|beni aradı
+نَسِبَ زَكِ|Nesibe zeki
+ضَضِ اِيِ|dadı iyi
+كَدِ بُيُدُ|kedi büyüdü
+قُظُ اُشُدُ|guzu üşüdü
+قُظُ بُيُدُ|guzu büyüdü
+عَلِ نَشَلِ|Ali neşeli
+كَدِ نَشَلِ|kedi neşeli`.split('\n');
+let sev=0;const deste=[[],[],[]];
+const git=k=>{g=O[k]?k:null;$('liste').hidden=!!g;$('oyun').hidden=!g;$('ev').hidden=!g;$('geri').hidden=!!g;$('ad').textContent=g?O[g].ad:"Eliften ze'ye oyunlar";if(g){$('gor').textContent=O[g].gor;msg('');$('yeni').textContent='Yenisi gelsin';O[g].kur()}scrollTo(0,0);try{window.claude?.hot?.snapshot(()=>({g,mute}))}catch(e){}};
+$('liste').onclick=e=>{const b=e.target.closest('button');if(b)git(b.dataset.g)};
+$('ev').onclick=()=>git();$('yeni').onclick=()=>git(g);
+const sesYaz=()=>$('ses').textContent=mute?'Ses: kapalı':'Ses: açık';
+$('ses').onclick=()=>{mute=!mute;sesYaz()};
+const boot=d=>{mute=!!d?.mute;sesYaz();git(d?.g)};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}</script>
+</body></html>
