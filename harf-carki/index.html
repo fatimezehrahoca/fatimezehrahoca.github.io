@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harf çarkı</title>
+<meta name="description" content="Tahtada çevrilen Arapça harf çarkı: harf, kelime ve harflerine ayrılmış hali.">
+<meta property="og:title" content="Harf çarkı">
+<meta property="og:description" content="Tahtada çevrilen Arapça harf çarkı: harf, kelime ve harflerine ayrılmış hali.">
+<meta property="og:url" content="https://fatimezehrahoca.github.io/harf-carki/">
+<style>
+@font-face{font-family:'Scheherazade New';font-weight:700;font-display:swap;src:url(../harf-yarisi/arapca.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(../harf-yarisi/yazi-500-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(../harf-yarisi/yazi-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../harf-yarisi/yazi-700-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../harf-yarisi/yazi-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../harf-yarisi/yazi-800-ek.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../harf-yarisi/yazi-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+:root{color-scheme:light;--ink:#35155f;--pur:#5b2a9d;--yel:#ffd94f;--pink:#ff86bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#d8c5ff;color:var(--ink);font:500 20px/1.4 'Baloo 2',system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:'Scheherazade New','Amiri',serif;font-weight:700;direction:rtl}
+button{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#fffaff;border:0;border-radius:16px;min-height:48px;padding:8px 18px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--pur);outline-offset:3px}
+button[aria-pressed=true]{background:var(--pur);color:#fff}
+header{background:var(--pink);padding:12px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800}
+#geri{color:var(--ink);font-weight:700;font-size:18px;min-height:48px;display:inline-flex;align-items:center;padding:0 10px}
+#set{display:flex;flex-wrap:wrap;gap:8px}
+main{max-width:1240px;margin:auto;padding:20px max(16px,3vw) 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+#cark{position:relative;width:min(100%,78vh,600px);margin:auto}
+#cark svg{display:block;width:100%;height:auto}
+#w{transform-origin:300px 300px;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+#w text{font:700 44px 'Scheherazade New','Amiri',serif;fill:var(--ink);text-anchor:middle}
+#kart{background:#fffaff;border-radius:32px;padding:20px;text-align:center;min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#kart p{margin:0}
+.h{font-size:150px;line-height:1.35}.n{font-size:34px;font-weight:800;line-height:1.1}
+.k{font-size:96px;line-height:1.5}.o{font-size:26px}
+.sat{display:flex;direction:rtl;align-items:center;justify-content:center;gap:28px}
+.t{display:flex;flex-wrap:wrap;direction:rtl;gap:12px;justify-content:center;margin-top:12px}
+.t div{display:flex;align-items:center;justify-content:center;gap:12px;min-width:92px;min-height:112px;padding:0 14px;border-radius:18px;background:#eadfff}.t div:first-child{background:var(--yel)}
+.t span{font-size:64px;line-height:112px}.t b{font-size:30px;line-height:1}
+#kart.s1 .h,#kart.s2 .h,#kart.s3 .h{line-height:1.2;padding-bottom:.42em}#kart.s1 .k,#kart.s2 .k,#kart.s3 .k{padding-bottom:.1em}#kart.s0 .h{font-size:240px}#kart.s1 .h{font-size:120px}#kart.s1 .k{font-size:140px}#kart.s2 .h,#kart.s3 .h{font-size:96px}#kart.s2 .k,#kart.s3 .k{font-size:110px;line-height:1.45}
+#kart .n,#kart .o{font-size:36px;font-weight:800;line-height:1.1}
+#go{width:100%;margin-top:16px;min-height:76px;font-size:32px;background:var(--yel);border-radius:24px}#go:disabled{opacity:.6}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr);gap:16px}#cark{width:min(100%,360px)}#kart{min-height:340px}.sat{gap:16px}#kart.s2 .k,#kart.s3 .k{font-size:84px}#kart .n,#kart .o{font-size:26px}.t{gap:8px}.t div{min-width:64px;min-height:88px;padding:0 10px;gap:8px}.t span{font-size:48px;line-height:88px}.t b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){#w{transition:none!important}}
+</style></head><body>
+<header><h1>Harf çarkı</h1><div id="set"><a id="geri" href="../cocuklar/">← Kartlara dön</a><button data-n="7">İlk 7 harf</button><button data-n="14">İlk 14 harf</button><button data-n="28">Bütün harfler</button><button id="ses">Ses: açık</button></div></header>
+<main>
+<div id="cark"><svg viewBox="0 0 600 600" role="img" aria-label="Harflerin yazdığı çark"><circle cx="300" cy="300" r="292" fill="#5b2a9d"/><g id="w"></g><circle cx="300" cy="300" r="52" fill="#5b2a9d"/><circle cx="300" cy="300" r="36" fill="#ffd94f"/><path d="M276 0h48l-24 40z" fill="#fff" stroke="#35155f" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<div><div id="kart" aria-live="polite"></div><button id="go">Çevir</button></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const L=`ا|Elif|اَسَدٌ|esedün
+ب|Be|بَيْتٌ|beytün
+ت|Te|تَمْرٌ|temrun
+ث|Se (peltek)|ثَمَرٌ|semerun
+ج|Cim|جَمَلٌ|cemelün
+ح|Ha|حَجَرٌ|hacerun
+خ|Ha (hırlak)|خُبْزٌ|hubzün
+د|Del|دَرْسٌ|dersün
+ذ|Zel (peltek)|ذَهَبٌ|zehebün
+ر|Ra|رَجُلٌ|racülün
+ز|Ze|زَهْرٌ|zehrun
+س|Sin|سَمَكٌ|semekün
+ش|Şin|شَمْسٌ|şemsün
+ص|Sad|صَبْرٌ|sabrun
+ض|Dad|ضَيْفٌ|dayfün
+ط|Ta|طِفْلٌ|tıflün
+ظ|Za (peltek)|ظَرْفٌ|zarfün
+ع|Ayn|عَسَلٌ|aselün
+غ|Ğayın|غَنَمٌ|ğanemün
+ف|Fe|فَرَسٌ|ferasün
+ق|Gaf|قَمَرٌ|gamerun
+ك|Kef|كُتُبٌ|kütübün
+ل|Lem|لَبَنٌ|lebenün
+م|Mim|مَلَكٌ|melekün
+ن|Nün|نَجْمٌ|necmün
+و|Vev|وَرْدٌ|verdün
+ه|He|هُدْهُدٌ|hüdhüdün
+ي|Ye|يَدٌ|yedün`.split('\n').map(s=>s.split('|'));
+const C=['#ffb3d6','#ffe071','#d8c5ff','#bfa0f2'];
+let S={n:28,left:[],cur:null,step:0,mute:false},rot=0,busy=false;
+const save=()=>{try{localStorage.harfCarki=JSON.stringify(S)}catch(e){}try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
+const P=(a,r)=>{a*=Math.PI/180;return(300+r*Math.sin(a)).toFixed(1)+' '+(300-r*Math.cos(a)).toFixed(1)};
+const wheel=()=>{const d=360/S.n;$('w').innerHTML=L.slice(0,S.n).map((x,i)=>{const col=C[S.n===7&&i===6?1+1:i%4];
+ return`<path d="M300 300L${P((i-.5)*d,276)}A276 276 0 0 1 ${P((i+.5)*d,276)}Z" fill="${col}" stroke="#fffaff" stroke-width="3"/><text x="300" y="102" transform="rotate(${i*d} 300 300)" style="font-size:${S.n===28?40:S.n===14?62:84}px" dy="${S.n===28?0:S.n===14?14:30}">${x[0]}</text>`}).join('');
+ document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n))};
+// parça okunuşları: öğretmenin tablosuna göre (kalın harfler a/ı/u, ince harfler e/i/ü)
+const U=Object.fromEntries('ا- بb تt ثs جc حh خh دd ذz رr زz سs شş صs ضd طt ظz ع- غğ فf قg كk لl مm نn وv هh يy'.split(' ').map(x=>[x[0],x[1]==='-'?'':x[1]]));
+const oku=t=>{const c=t[0],a='حخصضطظعغق'.includes(c),q=t[1],r=c==='ر';return U[c]+({'\u064E':a||r?'a':'e','\u0650':a?'ı':'i','\u064F':a||r?'u':'ü','\u064C':a||r?'un':'ün','\u0652':''})[q]};
+const card=()=>{const k=$('kart');k.className='s'+S.step;
+ if(S.cur==null){k.innerHTML='<p class="n">Hangi harf çıkacak?</p>';$('go').textContent='Çevir';return}
+ const x=L[S.cur],t=x[2].match(/[\u0621-\u064A][\u064B-\u0652]*/g);
+ const tr=S.step>2;
+ k.innerHTML=`<div class="sat"><p class="h ar">${x[0]}</p>${tr?`<p class="n">${x[1]}</p>`:''}</div>`+(S.step>0?`<div class="sat"><p class="k ar">${x[2]}</p>${tr?`<p class="o">${x[3]}</p>`:''}</div>`:'')+(S.step>1?`<div class="t">${t.map(c=>`<div><span class="ar">${c}</span>${tr?`<b>${oku(c)}</b>`:''}</div>`).join('')}</div>`:'');
+ $('go').textContent=['Kelimeyi göster','Harflerine ayır','Türkçesini göster','Çevir'][S.step]};
+let ac;
+const ton=(f,t,len,vol,type)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,a);g.gain.exponentialRampToValueAtTime(.001,a+len);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+len)};
+const ses=f=>{if(!S.mute&&ac)try{f()}catch(e){}};
+const tik=()=>ses(()=>ton(1100,0,.04,.35,'triangle'));
+const bitti=()=>ses(()=>[523,659,784,1047].forEach((f,i)=>ton(f,i*.11,.5,.25,'triangle')));
+// çark dönerken her dilim geçişinde bir tık
+const tikla=()=>{let son=null,z=0;const d=360/S.n,f=t=>{if(!busy)return;const m=new DOMMatrix(getComputedStyle($('w')).transform),a=Math.atan2(m.b,m.a)*180/Math.PI+360,k=Math.floor((a+d/2)/d)%S.n;if(son!==null&&k!==son&&t-z>45){tik();z=t}son=k;requestAnimationFrame(f)};requestAnimationFrame(f)};
+const sesYaz=()=>$('ses').textContent=S.mute?'Ses: kapalı':'Ses: açık';
+$('ses').onclick=()=>{S.mute=!S.mute;sesYaz();save()};
+const spin=()=>{
+ try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ S.left=S.left.filter(i=>i<S.n);if(!S.left.length)S.left=[...Array(S.n).keys()].filter(i=>i!==S.cur);
+ const i=S.left.splice(Math.random()*S.left.length|0,1)[0],to=(360-i*360/S.n)%360;
+ rot+=1440+((to-rot%360)+360)%360;S.cur=null;S.step=0;card();$('kart').innerHTML='<p class="n">Dönüyor…</p>';
+ busy=true;$('go').disabled=true;$('w').style.transform=`rotate(${rot}deg)`;tikla();
+ setTimeout(()=>{busy=false;bitti();$('go').disabled=false;S.cur=i;card();save()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:4100)};
+$('go').onclick=()=>{if(busy)return;if(S.cur!=null&&S.step<3){S.step++;card();save()}else spin()};
+// slayt ilerletici: ileri tuşu sarı düğme, geri tuşu bir adım geri
+addEventListener('keydown',e=>{const b=e.target.closest?.('button'),ileri=['PageDown','ArrowRight','ArrowDown'].includes(e.key)||(!b&&[' ','Enter'].includes(e.key)),geri=['PageUp','ArrowLeft','ArrowUp'].includes(e.key);
+ if(!ileri&&!geri)return;e.preventDefault();if(e.repeat||busy)return;
+ if(ileri)$('go').click();else if(S.cur!=null&&S.step>0){S.step--;card();save()}});
+$('set').onclick=e=>{const n=+e.target.dataset.n;if(!n||busy)return;S={...S,n,left:[],cur:null,step:0};rot=0;$('w').style.transform='';wheel();card();save()};
+const boot=d=>{try{S={...S,...JSON.parse(localStorage.harfCarki||'{}')}}catch(e){}S={...S,...d};sesYaz();wheel();if(S.cur!=null){rot=360-S.cur*360/S.n;$('w').style.transform=`rotate(${rot}deg)`}card()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>boot(d||{}));else boot(window.claude?.hot?.data??{});
+}</script>
+</body></html>
