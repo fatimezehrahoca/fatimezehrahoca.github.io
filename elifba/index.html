@@ -20,33 +20,23 @@ button{font:inherit}
 .play{font-weight:bold;font-size:17px;border:0;border-radius:16px;padding:8px 16px;background:#ff7a1a;color:#fff;cursor:pointer;box-shadow:0 4px 0 #b84d00;animation:pulse 2s ease-in-out infinite}
 .play:active{transform:translateY(3px);box-shadow:none}
 @keyframes pulse{50%{transform:scale(1.05)}}
-.by{font-size:12px;letter-spacing:.5px;opacity:.8}
+.by{margin-left:auto;font-size:12px;letter-spacing:.5px;opacity:.8}
 
-/* ---- Menü ---- */
+/* ---- Kart ekranları ---- */
 .shell{flex:1;display:flex;min-height:0}
-aside{width:var(--menu);flex:none;margin-left:calc(-1 * var(--menu));transition:margin .25s;background:#fffdf8;border-right:4px solid #ffd9a8;overflow:auto;padding:12px}
-body.menu-open aside{margin-left:0}
-.mhead{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:20px;margin:2px 4px 12px}
-.mclose{border:0;background:#eee;border-radius:50%;width:34px;height:34px;cursor:pointer;display:none}
-.litem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:3px solid transparent;background:#fff;border-radius:16px;padding:10px 10px;margin-bottom:8px;cursor:pointer;color:var(--ink);font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.1)}
-.litem:hover{border-color:#ffd9a8}
-.litem.act{background:#ff7a1a;color:#fff;box-shadow:0 3px 0 #b84d00}
-.litem .num{flex:none;width:28px;height:28px;border-radius:50%;background:#23305e;color:#fff;display:grid;place-items:center;font-size:14px}
-.litem.act .num{background:#fff;color:#ff7a1a}
-.litem .lic{font-size:22px}
-.soon{margin-top:14px;padding:10px;border:3px dashed #e3d3bd;border-radius:16px;color:#a08b6e;text-align:center;font-size:15px}
-.scrim{display:none}
+#kartlar{max-width:760px;margin:0 auto;padding:8px 0 24px}
+#kartlar h2{margin:6px 0 18px;font-size:28px;line-height:1.15;text-align:center}
+.edks{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.edk{flex:0 1 224px;min-width:140px;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 12px;border:0;border-radius:22px;background:var(--k);color:#fff;font-weight:bold;font-size:20px;line-height:1.2;text-align:center;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.edk i{font-style:normal;font-size:44px;line-height:1}
+.edk:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.edk:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
+.soon{margin:22px auto 0;width:max-content;max-width:100%;padding:10px 18px;border:3px dashed #e3d3bd;border-radius:16px;color:#8a7454;text-align:center;font-size:15px}
+@media(max-width:520px){.edks{gap:12px}.edk{flex:0 0 calc(50% - 6px);min-width:0;min-height:142px;font-size:17px;padding:12px 8px}#kartlar h2{font-size:23px}}
 main{flex:1;min-width:0;padding:14px 16px;overflow:auto}
 .lesson{display:none;max-width:1320px;margin:0 auto}
 .lesson.act{display:block}
-@media(max-width:800px){
- aside{position:fixed;top:0;bottom:0;left:0;z-index:40;margin-left:0;transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.25)}
- body.menu-open aside{transform:none}
- .mclose{display:block}
- body.menu-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(35,48,94,.45)}
- .topbar h1{font-size:20px}#ltitle{display:none}
-}
-@media(max-width:520px){#playBtns{margin-left:0}}
+@media(max-width:800px){.topbar h1{font-size:20px}#ltitle{display:none}}
 
 /* ---- Ortak ders parçaları ---- */
 .lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -130,7 +120,6 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 @keyframes wob{to{transform:scale(1.1)}}
 @keyframes drop{from{transform:translateY(-40px) scale(.3);opacity:0}}
 @media(max-width:520px){.opt .gar{font-size:52px}}
-#playBtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 [hidden]{display:none!important}
 /* ---- Ders: Harflerin Yazılışları ---- */
 .seg{display:flex;background:#fff;border-radius:14px;padding:3px;box-shadow:0 2px 0 rgba(0,0,0,.1)}
@@ -291,10 +280,6 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 #ktoast .ar{font-family:Amiri,"Traditional Arabic",serif;font-size:34px;color:#23305e;vertical-align:middle}
 #kpanel{position:absolute;inset:0;display:none;place-items:center;z-index:8;background:rgba(35,48,94,.35)}
 @media(max-width:600px){#knew{font-size:18px}.kh .lb,.ks .lb{font-size:12px}}
-#playBtns .play:nth-child(4n+1){background:#ff7a1a;box-shadow:0 4px 0 #b84d00}
-#playBtns .play:nth-child(4n+2){background:#e64980;box-shadow:0 4px 0 #a61e4d}
-#playBtns .play:nth-child(4n+3){background:#2f9e44;box-shadow:0 4px 0 #1b6e2c}
-#playBtns .play:nth-child(4n+4){background:#1c7ed6;box-shadow:0 4px 0 #11589a}
 /* ---- Harf Treni ---- */
 #tren{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#fff8ec;overflow:hidden;user-select:none;-webkit-user-select:none}
 #tren.open{display:flex}
@@ -379,11 +364,8 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 /* ---- Telefon: üst çubuk ve soru penceresi ---- */
 @media(max-width:520px){
  .topbar{gap:8px;padding:12px 10px 10px}
- .topbar .ibtn,.topbar .homebtn{width:40px;height:38px}
+ .topbar .ibtn{width:40px;height:38px}
  .by{position:absolute;right:10px;top:2px;font-size:9.5px}
- #playBtns{order:5;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}
- #playBtns .play{font-size:12.5px;padding:8px 2px;border-radius:12px;white-space:nowrap;animation:none}
- #playBtns .play:only-child{grid-column:1/-1;font-size:16px}
  dialog{padding:10px 12px;border-width:5px}
  #dots{margin:6px 0}
  .q{font-size:17px;margin:4px 0 6px}
@@ -398,25 +380,17 @@ dialog::backdrop{background:rgba(35,48,94,.55)}
 }
 @media(max-width:520px) and (max-height:540px){dialog{overflow:auto;max-height:calc(100dvh - 12px)}#oops{top:2px}}
 @media(min-width:521px) and (max-height:800px){dialog{padding:10px 18px 12px}#dots{margin:6px 0}.q{margin:4px 0 6px}#gshow{margin-bottom:8px}.gform{font-size:60px}.opts{margin-top:10px;gap:10px}.opt{padding:2px}.opt .gar{font-size:46px}#fb{min-height:48px;margin-top:8px;font-size:17px;line-height:1.3}#fb .bigar{font-size:36px;line-height:1}#oops{top:-40px}#oops .e{font-size:42px}}
-</style><style>.homebtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;border-radius:14px;background:#3b4a85;color:#fff;font-size:24px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #111a3d;flex:none}</style></head><body>
+</style></head><body>
 
 <header class="topbar">
- <a class="homebtn" href="../cocuklar/" title="Kartlara dön" aria-label="Kartlara dön">←</a>
+ <button id="geriBtn" class="ibtn" onclick="geri()" title="Geri" aria-label="Geri">←</button>
  <button id="mute" class="ibtn" onclick="toggleMute()" title="Bütün sesleri kapat" aria-label="Bütün sesleri kapat">🔊</button>
- <button class="ibtn" onclick="setMenu(!document.body.classList.contains('menu-open'))" title="Dersler menüsü" aria-label="Dersler menüsü">☰</button>
  <h1>📚 Harf Dersleri</h1>
  <span id="ltitle"></span>
- <span id="playBtns"></span>
  <small class="by">F.Z.GÜRÇAY</small>
 </header>
 
 <div class="shell">
- <aside id="menu">
-  <div class="mhead">📚 Dersler<button class="mclose" onclick="setMenu(false)" aria-label="Menüyü kapat">✖</button></div>
-  <nav id="nav"></nav>
-  <div class="soon">✨ Yeni dersler yakında</div>
- </aside>
- <div class="scrim" onclick="setMenu(false)"></div>
  <main id="main"></main>
 </div>
 
@@ -533,11 +507,11 @@ function voice(ok){if(muted)return;try{ok?goodSound():badSound()}catch(e){}}
 
 /* ================= DERSLER =================
    Yeni ders eklemek için bu listeye bir öğe ekle:
-   {id, icon, title, render(el), game:{label, question, make()}}
+   {id, icon, title, sayfa:[[anahtar, simge, kart yazısı]], render(el), games:{label, question, make()}}
    make() en az 10 soru döndürür: {key: ses anahtarı, opts:[{html, cls?, style?, ok}], reveal: html}
 */
 const LESSONS=[
- {id:"elifba",icon:"⭐",title:"Elif Ba Harfleri",
+ {id:"elifba",icon:"⭐",title:"Elif Ba Harfleri",sayfa:[["ders","⭐","Harfleri Öğren"]],
   render(el){
    el.innerHTML=`<div class="lhead"><h2>⭐ Elif Ba Harfleri</h2>
     <label class="tog"><input type="checkbox" id="eb-nm" checked> Harf adlarını göster</label>
@@ -549,7 +523,7 @@ const LESSONS=[
     opts:shuf([x,...shuf(L.filter(y=>y!==x)).slice(0,3)]).map(y=>({html:`<span class="gar">${ik(y[0])}</span>`,style:`--c:${y[3]}`,ok:y===x})),
     reveal:`Bu harf: ${x[1]}`}))}]},
 
- {id:"kalinince",icon:"🐘",title:"Kalın ve İnce Harfler",
+ {id:"kalinince",icon:"🐘",title:"Kalın ve İnce Harfler",sayfa:[["ders","🐘","Harfleri Öğren"]],
   render(el){
    const cards=g=>KI[g].map(([c,n,k,s])=>`<button class="kcard" data-k="${k}"><span class="ar">${ik(c)}</span><b>${n}</b><i>${s||""}</i></button>`).join("");
    el.innerHTML=`<div class="ki">
@@ -568,11 +542,11 @@ const LESSONS=[
     opts:[{html:`<span class="ico">🐘</span>Kalın`,cls:"kc",ok:g==="k"},{html:`<span class="ico">🐿️</span>İnce`,cls:"ic",ok:g==="i"}],
     reveal:`<span class="bigar">${x[0]}</span>${x[1]} ${g==="k"?"🐘 kalın":"🐿️ ince"} harftir.`}))}]},
 
- {id:"yazilis",icon:"✍️",title:"Harflerin Yazılışları",
+ {id:"yazilis",icon:"✍️",title:"Harflerin Yazılışları",sayfa:[["kart","🔍","Tek Tek"],["tablo","📋","Tablo"]],
   render(el){
    let sel=0;
    el.innerHTML=`<div class="lhead"><h2>✍️ Harflerin Yazılışları</h2>
-    <div class="seg"><button class="act" data-v="kart">🔍 Tek tek</button><button data-v="tablo">📋 Tablo</button></div></div>
+    <div class="seg" hidden><button class="act" data-v="kart">🔍 Tek tek</button><button data-v="tablo">📋 Tablo</button></div></div>
     <div class="yz-kart">
      <div class="yz-pick">${YZ.map((y,i)=>`<button class="yzp" data-i="${i}" data-k="${y.key}" style="--c:${y.col}" title="${y.name}"><span class="ar">${ik(y.c)}</span></button>`).join("")}</div>
      <div class="yz-big" id="yz-big"></div>
@@ -598,18 +572,30 @@ const LESSONS=[
   ]}
 ];
 
-/* ================= MENÜ ================= */
-let curLesson=null;
-const mobile=()=>matchMedia("(max-width:800px)").matches;
-function setMenu(open){document.body.classList.toggle("menu-open",open);if(!mobile())store.set("hd-menu",open?"1":"0")}
-$("#nav").innerHTML=LESSONS.map((l,i)=>`<button class="litem" data-id="${l.id}" onclick="showLesson('${l.id}')"><span class="num">${i+1}</span><span class="lic">${l.icon}</span><span>${l.title}</span></button>`).join("");
-$("#main").innerHTML=LESSONS.map(l=>`<section class="lesson" id="l-${l.id}"></section>`).join("");
-function showLesson(id){const l=LESSONS.find(x=>x.id===id)||LESSONS[0];stop();curLesson=l;
- const el=$("#l-"+l.id);if(!el.dataset.ready){l.render(el);el.dataset.ready="1"}
- document.querySelectorAll(".lesson").forEach(s=>s.classList.toggle("act",s===el));
- document.querySelectorAll(".litem").forEach(b=>b.classList.toggle("act",b.dataset.id===l.id));
- $("#ltitle").textContent="· "+l.title;$("#playBtns").innerHTML=(l.games||[]).map((g,i)=>`<button class="play" onclick="startGame(${i})">${g.label}</button>`).join("");
- store.set("hd-lesson",l.id);if(mobile())setMenu(false);$("#main").scrollTop=0}
+/* ================= KART EKRANLARI =================
+   Ana kartlar -> dersin kartları -> ders sayfası ya da oyun. Telefonun geri tuşu da bir ekran geri götürür.
+   Adresler: "" | #elifba | #elifba/ders | #yazilis/tablo | #yazilis/oyun2 */
+const UST="../cocuklar/"; // ana ekranda geri düğmesinin gideceği sayfa (boşsa düğme gizlenir)
+const RENKLER=["#9b5de5","#d6336c","#0f6b5c","#1d5fa8","#b4480c","#7a3b9e"];
+let curLesson=null,derin=0,ekranAd="";
+$("#main").innerHTML=`<section id="kartlar"></section>`+LESSONS.map(l=>`<section class="lesson" id="l-${l.id}"></section>`).join("");
+const kartYaz=(baslik,k,alt="")=>{$("#kartlar").innerHTML=`<h2>${baslik}</h2><div class="edks">${k.map(([git,ic,ad],i)=>`<button class="edk" style="--k:${RENKLER[i%RENKLER.length]}" onclick="git('${git}')"><i>${ic}</i><span>${ad}</span></button>`).join("")}</div>${alt}`};
+const adres=()=>decodeURIComponent(location.hash.slice(1));
+function git(h){try{history.pushState({d:derin+1},"","#"+h);derin++;ekran()}catch(e){location.hash=h}}
+function geri(){if(!adres()){if(UST)location.href=UST;return}
+ if(derin>0)return history.back();
+ const h=adres().includes("/")?adres().split("/")[0]:"";history.replaceState({d:0},"",h?"#"+h:location.pathname+location.search);ekran()}
+addEventListener("popstate",()=>{derin=history.state&&history.state.d||0;ekran()});
+const oyunda=()=>/\/oyun\d+$/.test(adres());
+function oyunlariKapat(){if(dlg.open)dlg.close();if(balEl.classList.contains("open"))closeBalloon();if(kosEl.classList.contains("open"))closeKos();if(trEl.classList.contains("open"))closeTren()}
+function ekran(){const [id,alt]=adres().split("/"),l=LESSONS.find(x=>x.id===id);stop();
+ const o=l&&/^oyun(\d+)$/.exec(alt||""),pg=l&&(l.sayfa.find(x=>x[0]===alt)||null);curLesson=l||null;oyunlariKapat();
+ document.querySelectorAll(".lesson").forEach(s=>s.classList.toggle("act",!!pg&&s.id==="l-"+l.id));$("#kartlar").hidden=!!pg;
+ $("#ltitle").textContent=l?"· "+l.title:"";$("#geriBtn").hidden=!l&&!UST;$("#main").scrollTop=0;
+ if(!l)return kartYaz("Hangi dersi açalım?",LESSONS.map(x=>[x.id,x.icon,x.title]),`<div class="soon">✨ Yeni dersler yakında</div>`);
+ if(pg){const el=$("#l-"+l.id);if(!el.dataset.ready){l.render(el);el.dataset.ready="1"}const v=el.querySelector(`.seg [data-v="${alt}"]`);if(v)v.click();return}
+ kartYaz(l.title,[...l.sayfa.map(x=>[l.id+"/"+x[0],x[1],x[2]]),...(l.games||[]).map((g,i)=>{const m=/^(\S+)\s+(.*)$/.exec(g.label);return[l.id+"/oyun"+(i+1),m[1],m[2]]})]);
+ if(o)startGame(o[1]-1)}
 
 /* ================= OYUN ================= */
 const N=10,dlg=$("#game"),fb=$("#fb"),gbody=$("#gbody"),dots=$("#dots"),optsEl=$("#opts"),oopsEl=$("#oops"),gshow=$("#gshow");
@@ -618,7 +604,7 @@ function startGame(i){if(i===undefined)i=gi;if(!curLesson||!curLesson.games||!cu
  Q=G.make().slice(0,N).map(x=>({...x,a:null}));score=0;$("#gq").innerHTML=G.question;optsEl.style.gridTemplateColumns=`repeat(${G.cols||2},1fr)`;
  getAC();if(!dlg.open)dlg.showModal();show(0)}
 function closeGame(){clearTimeout(timer);stop();dlg.close()}
-dlg.addEventListener("close",()=>{clearTimeout(timer);stop()});
+dlg.addEventListener("close",()=>{clearTimeout(timer);stop();if(!dlg.open&&oyunda())geri()});
 function drawDots(){dots.innerHTML=Q.map((o,i)=>`<span class="${o.a===null?"":o.opts[o.a].ok?"ok":"no"}${i===idx&&q?" now":""}" onclick="show(${i})"></span>`).join("");
  $("#score").textContent=score;$("#cnt").textContent=(idx+1)+" / "+N;$("#prev").disabled=idx===0}
 function drawOpts(o){optsEl.innerHTML=o.opts.map((y,j)=>`<button class="opt ${y.cls||""}${o.a!==null&&y.ok?" right":""}${o.a===j&&!y.ok?" wrong":""}" style="${y.style||""}" onclick="answer(${j})">${y.html}</button>`).join("");
@@ -959,7 +945,11 @@ if(window.ResizeObserver){const ro=new ResizeObserver(fitHud);document.querySele
 addEventListener("resize",fitHud);
 
 /* ================= BAŞLAT ================= */
+/* Oyundan ✖ ile çıkınca dersin kartlarına dön */
+{const sar=f=>()=>{f();if(oyunda())geri()};closeBalloon=sar(closeBalloon);closeKos=sar(closeKos);closeTren=sar(closeTren)}
 drawMute();
-setMenu(!mobile()&&store.get("hd-menu")!=="0");
-showLesson(store.get("hd-lesson")||LESSONS[0].id);
+derin=history.state&&history.state.d||0;
+/* Oyun adresi yenilenirse ses için dokunma gerekir: dersin kartlarını göster */
+if(oyunda())history.replaceState({d:derin},"","#"+adres().split("/")[0]);
+ekran();
 </script></body></html>
