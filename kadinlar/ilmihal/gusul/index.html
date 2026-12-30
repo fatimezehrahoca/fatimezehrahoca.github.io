@@ -17,8 +17,25 @@ h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;color:#3c1a73;text-a
 .not{margin:0;text-align:center;font-size:14px;color:#6b6152}
 .js-yok .alt{display:none}
 .alt button{white-space:nowrap}@media(max-width:400px){.alt{gap:6px}.alt button{min-width:112px;padding:0 8px}#sayac{min-width:72px}}
+/* bilgisayar ve tahta: slayt pencereyi doldurur */
+#tam{display:none}
+@media(min-width:1000px) and (orientation:landscape){
+body{height:100vh;overflow:hidden}
+main{display:block;max-width:none;padding:0}
+h1{position:absolute;top:0;left:130px;line-height:44px;font-size:19px;color:#fff}
+.not{display:none}
+.kay{height:calc(100vh - 44px);border-radius:0;box-shadow:none}
+.s{height:100%;aspect-ratio:auto}
+.alt{position:absolute;top:4px;left:50%;transform:translateX(-50%);gap:8px}
+.alt button{height:36px;min-width:104px;padding:0 12px;border-radius:12px;font-size:15px;background:#fff;color:#3c1a73;box-shadow:none}
+#sayac{color:#fff;font-size:16px;min-width:70px}
+.js-yok #tam{display:none}
+#tam{display:block;position:absolute;top:4px;right:124px;height:36px;padding:0 14px;border:0;border-radius:12px;background:#ffd54a;color:#3c1a73;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}#tam:focus-visible{outline:3px solid #fff}
+}
+:fullscreen .donus,:fullscreen h1,:fullscreen .alt,:fullscreen #ses,:fullscreen #tam{display:none}
+:fullscreen .kay{height:100vh}
 </style></head><body class="js-yok">
-<a class="donus" href="../">← İlmihal</a><button type="button" id="ses">Ses: açık</button><main>
+<a class="donus" href="../">← İlmihal</a><button type="button" id="ses">Ses: açık</button><button type="button" id="tam">Tam ekran</button><main>
 <h1>Gusül</h1>
 <div class="kay" id="kay" tabindex="0" aria-label="Slaytlar">
 <figure class="s" id="s1"><img src="s01.webp" width="1920" height="1080" alt="Slayt 1" decoding="async"></figure>
@@ -55,13 +72,23 @@ sb.onclick=function(){kap=!kap;if(kap)sf.pause();try{localStorage.sayfaSesi=kap?
 function cevir(){if(kap)return;try{sf.currentTime=0}catch(e){}var p=sf.play();if(p)p.catch(function(){})}
 sesYaz();
 function su(){return Math.round(k.scrollLeft/k.clientWidth)}
-function yaz(){c.textContent=(a+1)+' / '+n;g.disabled=a<=0;i.disabled=a>=n-1}
+function yaz(){c.textContent=(a+1)+' / '+n;g.disabled=a<=0;i.disabled=a>=n-1;for(var y=a+1;y<a+3&&y<n;y++)s[y].firstElementChild.loading='eager'}
 function git(x){el=false;x=Math.max(0,Math.min(n-1,x));if(x!==a){a=x;cevir()}yaz();k.scrollTo({left:a*k.clientWidth})}
 g.onclick=function(){git(a-1)};i.onclick=function(){git(a+1)};
 var t;var el=false;k.addEventListener('pointerdown',function(){el=true});k.addEventListener('touchstart',function(){el=true},{passive:true});k.addEventListener('wheel',function(){el=true},{passive:true});
 k.addEventListener('scroll',function(){if(el){var y=su();if(y!==a){a=y;yaz();cevir()}}clearTimeout(t);t=setTimeout(function(){if(el){a=su();yaz()}},150)});
-document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){git(a+1);e.preventDefault()}else if(e.key==='ArrowLeft'){git(a-1);e.preventDefault()}});
-window.addEventListener('resize',function(){k.style.scrollBehavior='auto';k.scrollLeft=a*k.clientWidth;k.style.scrollBehavior=''});
+// klavye ve sunum kumandası: kumandalar çoğunlukla PageDown/PageUp, başlat tuşu için F5 gönderir
+function tamEkran(){var d=document.documentElement,p;if(document.fullscreenElement)p=document.exitFullscreen();else if(d.requestFullscreen)p=d.requestFullscreen();if(p&&p.catch)p.catch(function(){})}
+var tb=document.getElementById('tam');if(!document.documentElement.requestFullscreen)tb.style.display='none';
+tb.onclick=function(){tb.blur();tamEkran()};
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.altKey||e.metaKey)return;var t=e.key,d=e.target.closest&&e.target.closest('button,a');
+if(d&&(t==='Enter'||t===' '))return;
+var y=(t==='PageDown'||t==='ArrowRight'||t==='ArrowDown'||t==='Enter'||(t===' '&&!e.shiftKey)||t==='MediaTrackNext')?1:(t==='PageUp'||t==='ArrowLeft'||t==='ArrowUp'||t==='Backspace'||t===' '||t==='MediaTrackPrevious')?-1:0;
+if(y){e.preventDefault();if(!e.repeat)git(a+y)}
+else if(t==='Home'){e.preventDefault();git(0)}else if(t==='End'){e.preventDefault();git(n-1)}
+else if(t==='F5'&&tb.offsetParent&&!document.fullscreenElement){e.preventDefault();tamEkran()}
+else if(t==='F5'&&document.fullscreenElement){e.preventDefault()}});
+window.addEventListener('resize',function(){el=false;k.style.scrollBehavior='auto';k.scrollLeft=a*k.clientWidth;k.style.scrollBehavior=''});
 yaz()})();
 </script>
 </body></html>

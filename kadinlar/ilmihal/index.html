@@ -46,6 +46,8 @@ function kapat(){if(!k.classList.contains('acik'))return;v.pause();v.removeAttri
 document.querySelectorAll('.vk[data-video]').forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();son=a;k.setAttribute('aria-label',a.dataset.ad);k.classList.add('acik');document.body.style.overflow='hidden';v.src=a.dataset.video;var p=v.play();if(p)p.catch(function(){});history.pushState({izle:1},'');v.focus()})});
 k.querySelector('button').onclick=function(){history.back()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.fullscreenElement&&k.classList.contains('acik'))history.back()});
+// sunum kumandası: ileri/geri tuşu videoyu 10 saniye sarar
+document.addEventListener('keydown',function(e){var y=e.key==='PageDown'?10:e.key==='PageUp'?-10:0;if(!y||!k.classList.contains('acik'))return;e.preventDefault();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+y))});
 window.addEventListener('popstate',kapat)})();
 </script>
 </body></html>
