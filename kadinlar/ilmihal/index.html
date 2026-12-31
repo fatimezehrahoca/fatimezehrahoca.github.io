@@ -19,7 +19,8 @@ body{background:#fdf6ea url(../zemin.webp) center/cover no-repeat fixed;min-heig
 main{max-width:min(720px,40vw)}
 @media (max-aspect-ratio:5/4){body{background:url(../zemin-sol.webp) left top/var(--s) auto repeat-y,url(../zemin-sag.webp) right top/var(--s) auto repeat-y,#fdf6ea}main{max-width:720px;padding-left:calc(var(--s) + 8px);padding-right:calc(var(--s) + 8px)}}
 .sig{background:rgba(253,246,234,.85);padding:0 6px;border-radius:6px}
-.vk{display:block;width:100%;max-width:460px;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px rgba(60,26,115,.35);transition:transform .15s}
+.vk{display:block;text-decoration:none;width:100%;max-width:460px;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px rgba(60,26,115,.35);transition:transform .15s}
+.vk .no{display:block;padding:8px 14px;background:#5a1f99;color:#fff;font-size:19px;font-weight:800;line-height:1.2}
 .vk img{display:block;width:100%;height:auto}
 .vk:hover{transform:scale(1.02)}.vk:active{transform:scale(.98)}
 .vk:focus-visible{outline:4px solid #ffd54a;outline-offset:3px}
@@ -33,11 +34,11 @@ main{max-width:min(720px,40vw)}
 <a class="back" href="../">← Kadınlar Sınıfı</a>
 <h1>İlmihal</h1>
 <div class="l">
-<a class="vk" href="namazin-farzlari/" data-video="namazin-farzlari/video.mp4" data-ad="Namazın Farzları"><img src="namazin-farzlari/kart.webp" width="1280" height="720" alt="Namazın Farzları – videoyu izle"></a>
-<a class="vk" href="namazin-vacipleri/" data-video="namazin-vacipleri/video.mp4" data-ad="Namazın Vacipleri"><img src="namazin-vacipleri/kart.webp" width="1280" height="720" alt="Namazın Vacipleri – videoyu izle"></a>
-<a class="vk" href="temizlik-cesitleri/"><img src="temizlik-cesitleri/kart.webp" width="1280" height="720" alt="Temizlik Çeşitleri – slaytları aç"></a>
-<a class="vk" href="abdest/"><img src="abdest/kart.webp" width="1280" height="720" alt="Abdest – slaytları aç"></a>
-<a class="vk" href="gusul/"><img src="gusul/kart.webp" width="1280" height="720" alt="Gusül – slaytları aç"></a>
+<a class="vk" href="namazin-farzlari/" data-video="namazin-farzlari/video.mp4" data-ad="Namazın Farzları"><b class="no">1-Namazın Farzları</b><img src="namazin-farzlari/kart.webp" width="1280" height="720" alt="Namazın Farzları – videoyu izle"></a>
+<a class="vk" href="namazin-vacipleri/" data-video="namazin-vacipleri/video.mp4" data-ad="Namazın Vacipleri"><b class="no">2-Namazın Vacipleri</b><img src="namazin-vacipleri/kart.webp" width="1280" height="720" alt="Namazın Vacipleri – videoyu izle"></a>
+<a class="vk" href="temizlik-cesitleri/"><b class="no">3-Temizlik Çeşitleri</b><img src="temizlik-cesitleri/kart.webp" width="1280" height="720" alt="Temizlik Çeşitleri – slaytları aç"></a>
+<a class="vk" href="abdest/"><b class="no">4-Abdest</b><img src="abdest/kart.webp" width="1280" height="720" alt="Abdest – slaytları aç"></a>
+<a class="vk" href="gusul/"><b class="no">5-Gusül</b><img src="gusul/kart.webp" width="1280" height="720" alt="Gusül – slaytları aç"></a>
 </div>
 </main><div id="izle" role="dialog" aria-modal="true"><button type="button">← Kapat</button><video controls playsinline></video></div>
 <script>

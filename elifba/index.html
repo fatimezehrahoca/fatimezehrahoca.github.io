@@ -592,7 +592,7 @@ function ekran(){const [id,alt]=adres().split("/"),l=LESSONS.find(x=>x.id===id);
  const o=l&&/^oyun(\d+)$/.exec(alt||""),pg=l&&(l.sayfa.find(x=>x[0]===alt)||null);curLesson=l||null;oyunlariKapat();
  document.querySelectorAll(".lesson").forEach(s=>s.classList.toggle("act",!!pg&&s.id==="l-"+l.id));$("#kartlar").hidden=!!pg;
  $("#ltitle").textContent=l?"· "+l.title:"";$("#geriBtn").hidden=!l&&!UST;$("#main").scrollTop=0;
- if(!l)return kartYaz("Hangi dersi açalım?",LESSONS.map(x=>[x.id,x.icon,x.title]),`<div class="soon">✨ Yeni dersler yakında</div>`);
+ if(!l)return kartYaz("Hangi dersi açalım?",LESSONS.map((x,i)=>[x.id,x.icon,(i+1)+"-"+x.title]),`<div class="soon">✨ Yeni dersler yakında</div>`);
  if(pg){const el=$("#l-"+l.id);if(!el.dataset.ready){l.render(el);el.dataset.ready="1"}const v=el.querySelector(`.seg [data-v="${alt}"]`);if(v)v.click();return}
  kartYaz(l.title,[...l.sayfa.map(x=>[l.id+"/"+x[0],x[1],x[2]]),...(l.games||[]).map((g,i)=>{const m=/^(\S+)\s+(.*)$/.exec(g.label);return[l.id+"/oyun"+(i+1),m[1],m[2]]})]);
  if(o)startGame(o[1]-1)}
